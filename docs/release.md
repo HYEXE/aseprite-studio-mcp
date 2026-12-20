@@ -5,8 +5,13 @@
 Verify registry access and ownership before publishing. The MIT terms cover the code and original demo art. This checkout targets HYEXE/aseprite-studio-mcp and the unscoped package aseprite-studio-mcp. A registry 404 does not reserve a name. If ownership changes, update package metadata, the lockfile, README links and workflow repository guards together. Keep the compatibility ID aseprite-studio.
 
 1. Create the public repository from reviewed sources. Enable private vulnerability reporting. Require CI for main and protect beta tags. Keep the default Actions token read-only.
-2. Create a GitHub environment called npm-beta. Restrict it to protected beta tags and require a reviewer. Ensure the workflow is on the default branch.
-3. Use [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) with GitHub Actions, owner HYEXE, repository aseprite-studio-mcp, workflow beta.yml and environment npm-beta. Allow direct publish for this workflow. It runs on GitHub-hosted Ubuntu with id-token write. Do not put an npm token in this project. Verify npm's current first-publish and validation window requirements.
+2. Create a GitHub environment called npm-beta. Allow only tags matching `v*-beta.*` and the `main` branch for the OIDC check. Automatic publication requires no environment approval. Limit write access to trusted maintainers and protect workflow changes. Ensure the workflow is on the default branch.
+3. Use [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) with GitHub Actions, owner HYEXE, repository aseprite-studio-mcp, workflow beta.yml and environment npm-beta. Allow direct publish for this workflow. It runs on GitHub-hosted Ubuntu with id-token write. Do not put an npm token in this project. A new publisher expires unless its first successful publication occurs within two days. A read-only check is insufficient. If expired, remove the expired entry in package settings and recreate it shortly before the next approved release using npm 11.21.3:
+
+   ```sh
+   npm trust github aseprite-studio-mcp --repo HYEXE/aseprite-studio-mcp --file beta.yml --env npm-beta --allow-publish
+   ```
+
 4. If npm cannot bind a publisher before a package exists, use the first-publication path below. Check your publishing identity and 2FA before taking action.
 
 ## Local rehearsal
@@ -21,11 +26,11 @@ This command is a simulation. It does not check ownership. Never publish the rep
 
 ## Publish only with explicit approval
 
-Update the versions in package.json, package-lock.json, extension/package.json, the bridge and tests/session.mjs. Update notes and tagged links, run npm run gallery, then review the diff. With authorization, push the reviewed commit and create the corresponding protected tag, for example v0.9.0-beta.2. A tag push runs CI, produces the aseprite-studio-beta artifact and simulates publishing. It cannot publish on its own.
+Update the versions in package.json, package-lock.json, extension/package.json, the bridge and tests/session.mjs. Update notes and tagged links, run npm run gallery, then review the diff. On main, run `gh workflow run beta.yml --ref main -f publish=false`. Check both the assemble job and verify-oidc job. The latter uses a pinned npm CLI and requires positive confirmation of OIDC exchange because anonymous reads can succeed. Review the probe when upgrading npm. Neither job can run the release step.
 
-For the first release when a manual bootstrap is necessary, download the verified GitHub artifact and check its SHA256SUMS.txt. Publish **that tarball** from an authenticated maintainer terminal using the command above with the dry-run flag removed. Then configure npm trusted publishing. A manual bootstrap has no Actions provenance. Do not publish a separately rebuilt package under that same version.
+**Pushing a new matching beta tag authorizes publication.** After approval, tag the reviewed commit with v followed by the exact new beta version. Push one tag at a time. CI, assembly, smoke testing and dry run precede publication. The publish job checks the archive, rejects older unpublished versions, publishes the tarball with provenance to beta and creates a GitHub prerelease. Verify the npm dist-tags and GitHub assets afterward. The original v0.9.0-beta.2 used manual bootstrap and retains its original workflow.
 
-For the normal workflow, choose Actions → Beta release → Run workflow, select the reviewed existing tag and set publish to true. With publish false you get another rehearsal. Only the matching repository, beta tag and protected environment can enter the publish job. The job validates the checksum and manifest, publishes with beta and provenance, then creates a GitHub prerelease without marking it latest. Test the exact archive in the artifact before approving the environment. Verify the npm beta dist-tag and GitHub release assets afterward.
+For recovery, select the existing new tag under Actions → Beta release → Run workflow and set publish to true. Leave it false for rehearsal.
 
 If npm succeeds but release creation fails, compare the registry integrity with the artifact. An identical version skips npm on retry. Different bytes stop the workflow. Use the original verified assets to complete the GitHub prerelease manually if necessary. Never overwrite a version or tag. If the prerelease already exists, inspect its files before any repair. Use a new patch beta for code corrections.
 

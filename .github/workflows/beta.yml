@@ -5,14 +5,14 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish an existing beta tag to npm and GitHub
+        description: Retry a beta tag release (leave false on main to verify OIDC)
         type: boolean
         required: true
         default: false
 permissions:
   contents: read
 concurrency:
-  group: beta-${{ github.ref }}
+  group: beta-${{ github.ref_type == 'tag' && 'publish' || github.ref }}
   cancel-in-progress: false
 jobs:
   tests:
@@ -38,9 +38,33 @@ jobs:
           name: aseprite-studio-beta
           path: release/*
           if-no-files-found: error
+  verify-oidc:
+    if: github.repository == 'HYEXE/aseprite-studio-mcp' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && !inputs.publish
+    runs-on: ubuntu-latest
+    environment: npm-beta
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify npm OIDC exchange without publishing
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/probe" --ignore-scripts --no-audit --no-fund npm@11.21.3
+          # Public tag reads also work anonymously. Require npm's explicit exchange confirmation.
+          "$RUNNER_TEMP/probe/node_modules/.bin/npm" dist-tag ls aseprite-studio-mcp --verbose --logs-max=0 2>&1 |
+            awk '/^npm (verbose|verb) oidc Successfully retrieved and set token$/ {ok=1}
+                 END {if (!ok) exit 1}'
+          echo "npm accepted GitHub OIDC for aseprite-studio-mcp (read-only check)."
   publish:
     needs: assemble
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref_type == 'tag' && github.repository == 'HYEXE/aseprite-studio-mcp'
+    if: >-
+      github.repository == 'HYEXE/aseprite-studio-mcp' && github.ref_type == 'tag' &&
+      ((github.event_name == 'push' && github.event.created && !github.event.deleted) ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish))
     runs-on: ubuntu-latest
     environment: npm-beta
     timeout-minutes: 10

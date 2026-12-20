@@ -25,6 +25,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run check
+      - run: node --test tests/beta-policy.test.mjs
       - run: npm run test:unit
       - run: npm run test:portable
       - run: npm run release:check

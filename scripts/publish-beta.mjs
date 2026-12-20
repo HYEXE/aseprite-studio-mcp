@@ -1,3 +1,4 @@
+import { checkBetaEvent, checkNewerBeta } from "./beta-policy.mjs";
 // Run only from the protected beta workflow. Never replace an existing version.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,10 +9,8 @@ const { name, version } = pkg;
 const e = process.env;
 assert.equal(e.GITHUB_ACTIONS, "true");
 assert.equal(e.GITHUB_REPOSITORY, "HYEXE/aseprite-studio-mcp");
-assert.equal(e.GITHUB_EVENT_NAME, "workflow_dispatch");
-assert.equal(e.GITHUB_REF, "refs/tags/v" + version);
-assert.equal(name, "aseprite-studio-mcp");
-assert.match(version, /^\d+\.\d+\.\d+-beta\.\d+$/);
+const event = JSON.parse(readFileSync(e.GITHUB_EVENT_PATH, "utf8"));
+checkBetaEvent(e, event, name, version);
 const file = "./release/" + name + "-" + version + ".tgz";
 const expected =
   "sha512-" + createHash("sha512").update(readFileSync(file)).digest("base64");
@@ -27,6 +26,13 @@ if (res.ok) {
   );
 } else {
   assert.equal(res.status, 404, "Registry lookup failed");
+  // Never move beta backwards when an older, unpublished tag arrives late.
+  const tags = await fetch(
+    "https://registry.npmjs.org/-/package/" + name + "/dist-tags",
+  );
+  assert.ok(tags.ok, "Cannot verify current beta");
+  const { beta } = await tags.json();
+  checkNewerBeta(version, beta);
   const [major, minor] = execFileSync("npm", ["--version"], {
     encoding: "utf8",
   })
@@ -34,7 +40,7 @@ if (res.ok) {
     .split(".")
     .map(Number);
   assert.ok(
-    major > 11 || (major === 11 && minor >= 5),
+    major > 11 || (major === 11 && minor >= 6),
     "npm CLI with trusted publishing required",
   );
   execFileSync(
