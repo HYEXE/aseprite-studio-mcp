@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-beta.3 · Trusted publishing
+
+- Publish the same tested archive to npm and GitHub Prereleases from new beta tags. GitHub Actions uses npm trusted publishing and requests provenance.
+- Check the tag, package version and archive integrity before publishing. Reject older unpublished betas and skip an identical package on retry.
+- Add a read-only OIDC check and release policy tests. MCP tools, client registration names and artwork formats are unchanged.
+
 ## 0.9.0-beta.2 · Google Antigravity
 
 - Added global and workspace installation, configuration preview, compact support and registration checks for Antigravity. Existing client IDs and all 22 full-profile tools are unchanged.

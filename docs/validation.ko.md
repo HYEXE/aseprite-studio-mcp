@@ -1,4 +1,10 @@
-# 0.9.0-beta.2 검증 범위
+# 버전별 검증 범위
+
+## 0.9.0-beta.3 배포 경로
+
+[GitHub Actions 인증 점검](https://github.com/HYEXE/aseprite-studio-mcp/actions/runs/50644182356)에서 npm OIDC 인증과 패키지 설치를 확인했습니다. 실제 게시 결과는 [베타 배포 이력](https://github.com/HYEXE/aseprite-studio-mcp/actions/workflows/beta.yml)에서 버전별로 확인할 수 있습니다.
+
+## 0.9.0-beta.2 검증 범위
 
 ## Google Antigravity
 

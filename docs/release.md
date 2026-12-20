@@ -19,7 +19,7 @@ Verify registry access and ownership before publishing. The MIT terms cover the 
 Use a clean checkout with Node 24. Run npm ci --ignore-scripts, npm run check, npm run test:unit, npm run test:portable, npm run release:pack and npm run release:smoke. Run npm test with a licensed Aseprite. Set ASEPRITE_STUDIO_EDITOR_TEST=1 for a real-editor smoke test on the installed tarball. Check the Live extension separately with doctor --live. Review release/SHA256SUMS.txt and the file list. On macOS, run `shasum -a 256 -c SHA256SUMS.txt` inside release.
 
 ```sh
-npm publish ./release/aseprite-studio-mcp-0.9.0-beta.2.tgz --dry-run --ignore-scripts --access public --tag beta
+npm publish ./release/aseprite-studio-mcp-0.9.0-beta.3.tgz --dry-run --ignore-scripts --access public --tag beta
 ```
 
 This command is a simulation. It does not check ownership. Never publish the repository root. release:pack builds a staging directory with a tagged npm README, strips development scripts and dependencies and packages the verified allowlist. The source checkout carries a direct-publish guard. Use a fresh release directory when changing versions.

@@ -1,6 +1,6 @@
 # Aseprite Studio MCP
 
-**Beta 2 adds [Google Antigravity](docs/antigravity.md).** Register globally or per project, then check the entry with `doctor --client antigravity`.
+**Beta 3** adds automated releases with npm provenance. [See what changed](CHANGELOG.md) or [set up Google Antigravity](docs/antigravity.md).
 
 **Draw a sprite, review the changed pixels, then save a new copy.** Aseprite Studio MCP connects MCP clients to your local Aseprite installation. Work on files in batch mode or on an open tab with the optional Live extension.
 
@@ -8,11 +8,18 @@
 
 ![Pip, a fox courier, standing on the stone road in Orchard Village](examples/Orchard.png)
 
-[Open the layered village](examples/Pip-Orchard-Village.aseprite) · [Download the offline player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.2/aseprite-studio-gallery.html) · [Build it from tiles](docs/maps.md)
+[Open the layered village](examples/Pip-Orchard-Village.aseprite) · [Download the offline player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.3/aseprite-studio-gallery.html) · [Build it from tiles](docs/maps.md)
 
 ## Try the beta
 
 Bring Node.js 22.16+ and a scripting-enabled copy of [Aseprite](https://www.aseprite.org/). The editor is licensed separately. This is an independent project by HYEXE, unaffiliated with the Aseprite developers.
+
+**From [npm](https://www.npmjs.com/package/aseprite-studio-mcp)**
+
+```sh
+npm install -g --ignore-scripts aseprite-studio-mcp@beta
+aseprite-studio-mcp doctor
+```
 
 **From a source checkout** run these commands in the project directory.
 
@@ -23,7 +30,7 @@ node server.mjs doctor
 node server.mjs install --client codex --dry-run
 ```
 
-**From the beta archive** use `npm install -g --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.2.tgz`. Once the beta is on npm, use `npm install -g --ignore-scripts aseprite-studio-mcp@beta` instead. The CLI below assumes a global install. For source builds substitute `node server.mjs` for `aseprite-studio-mcp`.
+**From the beta archive** use `npm install -g --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.3.tgz`. The CLI below assumes a global install. For source builds substitute `node server.mjs` for `aseprite-studio-mcp`.
 
 | Client | Choose one registration | Check |
 |---|---|---|

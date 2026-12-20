@@ -33,7 +33,7 @@ end
 local function state()
   track()
   local s=app.sprite
-  local result={studioVersion="0.9.0-beta.2",session=session,ui=app.isUIAvailable,version=tostring(app.version),apiVersion=app.apiVersion,tabs={}}
+  local result={studioVersion="0.9.0-beta.3",session=session,ui=app.isUIAvailable,version=tostring(app.version),apiVersion=app.apiVersion,tabs={}}
   for _,tab in ipairs(app.sprites) do
     table.insert(result.tabs,{id=tab.id,title=app.fs.fileName(tab.filename),unsaved=app.fs.filePath(tab.filename)==""})
   end

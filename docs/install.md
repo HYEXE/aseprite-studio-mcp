@@ -4,7 +4,7 @@ You need a scripting-enabled copy of Aseprite and Node 22.16 or newer. Use a sta
 
 ## Choose a distribution
 
-For a published beta, install with `npm install -g --ignore-scripts aseprite-studio-mcp@beta`. Until the first publication use the local archive or a source checkout. There is no public latest release implied by these instructions.
+Install the current beta with `npm install -g --ignore-scripts aseprite-studio-mcp@beta`. To pin this release, use `aseprite-studio-mcp@0.9.0-beta.3` instead.
 
 For a checkout run `npm ci --ignore-scripts` and `npm run build` from the repository root. Run `node server.mjs doctor` and substitute `node server.mjs` for `aseprite-studio-mcp` below. For example, use `node server.mjs install --client codex --dry-run`.
 
@@ -15,7 +15,7 @@ The CLI is aseprite-studio-mcp. The project keeps the MCP registration aseprite-
 Run these commands in the directory containing the .tgz. npm needs access to its registry for dependencies. If using PowerShell with script restrictions, the npm and installed executable .cmd shims can be used.
 
 ```sh
-npm install --global --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.2.tgz
+npm install --global --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.3.tgz
 aseprite-studio-mcp doctor
 aseprite-studio-mcp install --client codex --dry-run
 ```

@@ -6,9 +6,13 @@
 
 ![과수원 마을의 돌길을 걷는 여우 배달부 Pip](examples/Orchard.png)
 
-[마을 원본](examples/Pip-Orchard-Village.aseprite) · [오프라인 갤러리 내려받기](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.2/aseprite-studio-gallery.html) · [타일맵 제작법](docs/maps.md)
+[마을 원본](examples/Pip-Orchard-Village.aseprite) · [오프라인 갤러리 내려받기](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.3/aseprite-studio-gallery.html) · [타일맵 제작법](docs/maps.md)
 
-## Beta 2 · Google Antigravity
+## Beta 3 · 자동 배포와 출처 증명
+
+GitHub Actions에서 베타 패키지를 게시하고 npm에 빌드 출처를 기록합니다. 기존 MCP 도구와 등록 이름은 그대로 유지됩니다. [변경 기록](CHANGELOG.md)
+
+## Google Antigravity
 
 [설정과 재현 방법](docs/antigravity.md) · [실제 모델이 만든 원본](examples/AgyStar.aseprite)
 
@@ -17,6 +21,13 @@ macOS Antigravity CLI 1.6.1의 실제 모델이 status → create → analyze를
 ## 설치
 
 Node.js 22.16 이상과 Lua 스크립트를 지원하는 Aseprite가 필요합니다. Aseprite 실행 파일은 포함하지 않습니다. Aseprite Studio MCP는 HYEXE의 독립 프로젝트이며 Aseprite 개발사와 제휴 관계가 없습니다.
+
+[npm](https://www.npmjs.com/package/aseprite-studio-mcp)에서 최신 베타를 설치하고 진단할 수 있습니다.
+
+```sh
+npm install -g --ignore-scripts aseprite-studio-mcp@beta
+aseprite-studio-mcp doctor
+```
 
 소스를 받았다면 프로젝트 폴더에서 실행하세요.
 
@@ -30,11 +41,11 @@ node server.mjs install --client codex --dry-run
 배포 파일을 받았다면 다음 명령으로 설치합니다.
 
 ```sh
-npm install -g --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.2.tgz
+npm install -g --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.3.tgz
 aseprite-studio-mcp doctor
 ```
 
-npm에 베타가 게시된 뒤에는 `npm install -g --ignore-scripts aseprite-studio-mcp@beta`로 설치할 수 있습니다. 아래 명령은 전역 설치 기준입니다. 소스 설치 시 `aseprite-studio-mcp`를 `node server.mjs`로 바꾸세요.
+아래 명령은 전역 설치 기준입니다. 소스 설치 시 `aseprite-studio-mcp`를 `node server.mjs`로 바꾸세요.
 
 | 클라이언트 | 등록 명령 | 확인 |
 |---|---|---|

@@ -1,6 +1,6 @@
 {
   "name": "aseprite-studio-mcp",
-  "version": "0.9.0-beta.2",
+  "version": "0.9.0-beta.3",
   "description": "Create and review Aseprite pixel art, animation and tilemaps from local MCP clients.",
   "license": "MIT",
   "bin": {
