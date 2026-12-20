@@ -1,0 +1,330 @@
+{
+  "schema": 4121,
+  "tools": 30,
+  "samples": [
+    {
+      "index": 0,
+      "task": "icon",
+      "ms": 15.39779100001033,
+      "calls": 2,
+      "input": 625,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 0,
+      "task": "blink",
+      "ms": 47.71224999999686,
+      "calls": 5,
+      "input": 1263,
+      "output": 115,
+      "durations": [
+        100,
+        180
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 0,
+      "task": "pulse",
+      "ms": 55.74579200000153,
+      "calls": 5,
+      "input": 1264,
+      "output": 116,
+      "durations": [
+        100,
+        1001
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 0,
+      "task": "pip",
+      "ms": 24.029999999998836,
+      "calls": 2,
+      "input": 7447,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 1,
+      "task": "icon",
+      "ms": 11.00487499999872,
+      "calls": 2,
+      "input": 625,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 1,
+      "task": "blink",
+      "ms": 64.51904100000684,
+      "calls": 5,
+      "input": 1263,
+      "output": 115,
+      "durations": [
+        100,
+        180
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 1,
+      "task": "pulse",
+      "ms": 73.44324999999662,
+      "calls": 5,
+      "input": 1264,
+      "output": 116,
+      "durations": [
+        100,
+        1001
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 1,
+      "task": "pip",
+      "ms": 28.16570800000045,
+      "calls": 2,
+      "input": 7447,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 2,
+      "task": "icon",
+      "ms": 25.963166999994428,
+      "calls": 2,
+      "input": 625,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 2,
+      "task": "blink",
+      "ms": 95.4421250000014,
+      "calls": 5,
+      "input": 1263,
+      "output": 115,
+      "durations": [
+        100,
+        180
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 2,
+      "task": "pulse",
+      "ms": 63.09420800000953,
+      "calls": 5,
+      "input": 1264,
+      "output": 116,
+      "durations": [
+        100,
+        1001
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 2,
+      "task": "pip",
+      "ms": 15.722583000009763,
+      "calls": 2,
+      "input": 7447,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 3,
+      "task": "icon",
+      "ms": 30.748792000013054,
+      "calls": 2,
+      "input": 625,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 3,
+      "task": "blink",
+      "ms": 94.64475000000675,
+      "calls": 5,
+      "input": 1263,
+      "output": 115,
+      "durations": [
+        100,
+        180
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 3,
+      "task": "pulse",
+      "ms": 92.29712499999732,
+      "calls": 5,
+      "input": 1264,
+      "output": 116,
+      "durations": [
+        100,
+        1001
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 3,
+      "task": "pip",
+      "ms": 35.58491700000013,
+      "calls": 2,
+      "input": 7447,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 4,
+      "task": "icon",
+      "ms": 36.19041599999764,
+      "calls": 2,
+      "input": 625,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 4,
+      "task": "blink",
+      "ms": 104.81616699999722,
+      "calls": 5,
+      "input": 1263,
+      "output": 115,
+      "durations": [
+        100,
+        180
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 4,
+      "task": "pulse",
+      "ms": 104.16908300000068,
+      "calls": 5,
+      "input": 1264,
+      "output": 116,
+      "durations": [
+        100,
+        1001
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 4,
+      "task": "pip",
+      "ms": 24.758625000002212,
+      "calls": 2,
+      "input": 7447,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 5,
+      "task": "icon",
+      "ms": 45.873540999993565,
+      "calls": 2,
+      "input": 625,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 5,
+      "task": "blink",
+      "ms": 148.3234999999986,
+      "calls": 5,
+      "input": 1263,
+      "output": 115,
+      "durations": [
+        100,
+        180
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 5,
+      "task": "pulse",
+      "ms": 144.8834579999966,
+      "calls": 5,
+      "input": 1264,
+      "output": 116,
+      "durations": [
+        100,
+        1001
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 5,
+      "task": "pip",
+      "ms": 19.006374999997206,
+      "calls": 2,
+      "input": 7447,
+      "output": 45,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    }
+  ]
+}

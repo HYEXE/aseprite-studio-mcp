@@ -1,0 +1,914 @@
+[
+  {
+    "id": "base",
+    "index": 0,
+    "file": "result-0.aseprite",
+    "ms": 103.69112500000028,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "mattt",
+    "index": 0,
+    "file": "result-1.aseprite",
+    "ms": 93.32754100000011,
+    "input": 95,
+    "output": 43,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "C0wRat",
+    "index": 0,
+    "file": "result-2.aseprite",
+    "ms": 112.5128749999999,
+    "input": 41,
+    "output": 32,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": true,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "letsagents",
+    "index": 0,
+    "file": "result-3.aseprite",
+    "ms": 94.92633299999989,
+    "input": 79,
+    "output": 69,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "shin2344234",
+    "index": 0,
+    "file": "result-4.aseprite",
+    "ms": 102.35191600000007,
+    "input": 44,
+    "output": 118,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "jcscocca",
+    "index": 0,
+    "file": "result-5.aseprite",
+    "ms": 97.96950000000015,
+    "input": 77,
+    "output": 69,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": false,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "youmucz",
+    "index": 0,
+    "file": "result-6.aseprite",
+    "ms": 281.69450000000006,
+    "input": 85,
+    "output": 40,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 1
+  },
+  {
+    "id": "studio",
+    "index": 0,
+    "file": "result-7.aseprite",
+    "ms": 101.01533400000017,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "mattt",
+    "index": 1,
+    "file": "result-8.aseprite",
+    "ms": 96.22737499999994,
+    "input": 95,
+    "output": 43,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "C0wRat",
+    "index": 1,
+    "file": "result-9.aseprite",
+    "ms": 120.49229100000002,
+    "input": 41,
+    "output": 32,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": true,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "letsagents",
+    "index": 1,
+    "file": "result-10.aseprite",
+    "ms": 90.0012499999998,
+    "input": 79,
+    "output": 69,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "shin2344234",
+    "index": 1,
+    "file": "result-11.aseprite",
+    "ms": 95.84058400000004,
+    "input": 44,
+    "output": 118,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "jcscocca",
+    "index": 1,
+    "file": "result-12.aseprite",
+    "ms": 93.04716700000017,
+    "input": 77,
+    "output": 69,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": false,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "youmucz",
+    "index": 1,
+    "file": "result-13.aseprite",
+    "ms": 94.03237500000023,
+    "input": 85,
+    "output": 40,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 1
+  },
+  {
+    "id": "studio",
+    "index": 1,
+    "file": "result-14.aseprite",
+    "ms": 303.4110420000002,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "base",
+    "index": 1,
+    "file": "result-15.aseprite",
+    "ms": 93.85641699999996,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "C0wRat",
+    "index": 2,
+    "file": "result-16.aseprite",
+    "ms": 111.15016700000069,
+    "input": 41,
+    "output": 32,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": true,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "letsagents",
+    "index": 2,
+    "file": "result-17.aseprite",
+    "ms": 101.38012500000059,
+    "input": 79,
+    "output": 69,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "shin2344234",
+    "index": 2,
+    "file": "result-18.aseprite",
+    "ms": 103.39483299999938,
+    "input": 44,
+    "output": 118,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "jcscocca",
+    "index": 2,
+    "file": "result-19.aseprite",
+    "ms": 90.93329099999937,
+    "input": 77,
+    "output": 69,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": false,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "youmucz",
+    "index": 2,
+    "file": "result-20.aseprite",
+    "ms": 90.89104099999986,
+    "input": 85,
+    "output": 40,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 1
+  },
+  {
+    "id": "studio",
+    "index": 2,
+    "file": "result-21.aseprite",
+    "ms": 90.57466700000077,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "base",
+    "index": 2,
+    "file": "result-22.aseprite",
+    "ms": 312.84016599999995,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "mattt",
+    "index": 2,
+    "file": "result-23.aseprite",
+    "ms": 91.24166700000023,
+    "input": 95,
+    "output": 43,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "letsagents",
+    "index": 3,
+    "file": "result-24.aseprite",
+    "ms": 94.95883399999911,
+    "input": 79,
+    "output": 69,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "shin2344234",
+    "index": 3,
+    "file": "result-25.aseprite",
+    "ms": 101.08745800000088,
+    "input": 44,
+    "output": 118,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "jcscocca",
+    "index": 3,
+    "file": "result-26.aseprite",
+    "ms": 94.41075000000001,
+    "input": 77,
+    "output": 69,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": false,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "youmucz",
+    "index": 3,
+    "file": "result-27.aseprite",
+    "ms": 92.47175000000061,
+    "input": 85,
+    "output": 40,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 1
+  },
+  {
+    "id": "studio",
+    "index": 3,
+    "file": "result-28.aseprite",
+    "ms": 90.93733399999928,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "base",
+    "index": 3,
+    "file": "result-29.aseprite",
+    "ms": 98.76079100000061,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "mattt",
+    "index": 3,
+    "file": "result-30.aseprite",
+    "ms": 330.00016700000015,
+    "input": 95,
+    "output": 43,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "C0wRat",
+    "index": 3,
+    "file": "result-31.aseprite",
+    "ms": 112.13458300000002,
+    "input": 41,
+    "output": 32,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": true,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "shin2344234",
+    "index": 4,
+    "file": "result-32.aseprite",
+    "ms": 92.93470799999977,
+    "input": 44,
+    "output": 118,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "jcscocca",
+    "index": 4,
+    "file": "result-33.aseprite",
+    "ms": 95.86191700000018,
+    "input": 77,
+    "output": 69,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": false,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "youmucz",
+    "index": 4,
+    "file": "result-34.aseprite",
+    "ms": 100.15187500000047,
+    "input": 85,
+    "output": 40,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 1
+  },
+  {
+    "id": "studio",
+    "index": 4,
+    "file": "result-35.aseprite",
+    "ms": 99.50691600000027,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "base",
+    "index": 4,
+    "file": "result-36.aseprite",
+    "ms": 98.17741700000079,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "mattt",
+    "index": 4,
+    "file": "result-37.aseprite",
+    "ms": 90.47587500000009,
+    "input": 95,
+    "output": 43,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "C0wRat",
+    "index": 4,
+    "file": "result-38.aseprite",
+    "ms": 327.9712499999996,
+    "input": 41,
+    "output": 32,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": true,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "letsagents",
+    "index": 4,
+    "file": "result-39.aseprite",
+    "ms": 102.12408400000004,
+    "input": 79,
+    "output": 69,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "jcscocca",
+    "index": 5,
+    "file": "result-40.aseprite",
+    "ms": 92.59245800000008,
+    "input": 77,
+    "output": 69,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": false,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "youmucz",
+    "index": 5,
+    "file": "result-41.aseprite",
+    "ms": 93.11474999999973,
+    "input": 85,
+    "output": 40,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 1
+  },
+  {
+    "id": "studio",
+    "index": 5,
+    "file": "result-42.aseprite",
+    "ms": 95.62341699999979,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "base",
+    "index": 5,
+    "file": "result-43.aseprite",
+    "ms": 98.45199999999932,
+    "input": 53,
+    "output": 299,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "mattt",
+    "index": 5,
+    "file": "result-44.aseprite",
+    "ms": 93.32362499999999,
+    "input": 95,
+    "output": 43,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "C0wRat",
+    "index": 5,
+    "file": "result-45.aseprite",
+    "ms": 122.34812500000044,
+    "input": 41,
+    "output": 32,
+    "error": false,
+    "exact": false,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "kept": true,
+    "metadata": false,
+    "mismatch": 0
+  },
+  {
+    "id": "letsagents",
+    "index": 5,
+    "file": "result-46.aseprite",
+    "ms": 276.2079159999994,
+    "input": 79,
+    "output": 69,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  },
+  {
+    "id": "shin2344234",
+    "index": 5,
+    "file": "result-47.aseprite",
+    "ms": 85.82158299999992,
+    "input": 44,
+    "output": 118,
+    "error": false,
+    "exact": true,
+    "bounds": [
+      6,
+      7,
+      5,
+      5
+    ],
+    "kept": true,
+    "metadata": true,
+    "mismatch": 0
+  }
+]

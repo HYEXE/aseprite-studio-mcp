@@ -1,0 +1,81 @@
+{
+  "name": "aseprite-studio-mcp",
+  "version": "0.9.0-beta.2",
+  "description": "Create and review Aseprite pixel art, animation and tilemaps from local MCP clients.",
+  "license": "MIT",
+  "bin": {
+    "aseprite-studio-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "dist",
+    "lua",
+    "README.ko.md",
+    "NOTICE.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "docs",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/extension.mjs",
+    "check": "tsc --noEmit && prettier --check src tests scripts examples/*.mjs server.mjs",
+    "test:unit": "npm run build && node --test tests/unit.test.mjs tests/setup.test.mjs",
+    "test:integration": "node tests/test.mjs",
+    "test": "npm run test:unit && npm run test:integration",
+    "prepack": "npm run build",
+    "test:live": "node tests/live.mjs",
+    "test:animation": "node tests/timeline.mjs && node tests/animation.mjs",
+    "test:roundtrip": "node tests/roundtrip.mjs",
+    "test:village": "node tests/village.mjs",
+    "test:world-export": "node tests/world-export.mjs",
+    "bench:report": "node bench/report.mjs",
+    "test:portable": "node tests/portable.mjs",
+    "doctor": "node server.mjs doctor",
+    "gallery": "node scripts/gallery.mjs",
+    "release:check": "node scripts/check-release.mjs",
+    "release:pack": "npm run build && npm run release:check && node scripts/pack.mjs",
+    "release:smoke": "node scripts/smoke.mjs",
+    "prepublishOnly": "node -e \"throw Error('Publish a verified beta tarball, never the working directory')\"",
+    "test:antigravity": "node tests/clients/antigravity.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "gifenc": "1.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "fflate": "0.8.2",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HYEXE/aseprite-studio-mcp.git"
+  },
+  "homepage": "https://github.com/HYEXE/aseprite-studio-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/HYEXE/aseprite-studio-mcp/issues"
+  },
+  "keywords": [
+    "aseprite",
+    "mcp",
+    "model-context-protocol",
+    "pixel-art",
+    "sprites",
+    "tilemap",
+    "animation",
+    "antigravity"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

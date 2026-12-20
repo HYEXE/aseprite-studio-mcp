@@ -1,0 +1,340 @@
+{
+  "label": "release",
+  "repetitions": 1,
+  "servers": {
+    "studio": {
+      "tools": 22,
+      "schema": 19455,
+      "startup": 156.2,
+      "missing": {
+        "isError": true,
+        "text": "ENOENT: no such file or directory, lstat '<bench>/runs/release/studio/missing.aseprite'"
+      }
+    },
+    "lean": {
+      "tools": 4,
+      "schema": 809,
+      "startup": 95.6,
+      "missing": {
+        "isError": true,
+        "text": "ENOENT: no such file or directory, lstat '<bench>/runs/release/lean/missing.aseprite'"
+      }
+    }
+  },
+  "samples": [
+    {
+      "id": "studio",
+      "task": "icon",
+      "key": "icon0",
+      "index": 0,
+      "ms": 93.95,
+      "calls": 1,
+      "input": 143,
+      "output": 251,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "icon",
+      "key": "icon0",
+      "index": 0,
+      "ms": 97.56,
+      "calls": 1,
+      "input": 116,
+      "output": 35,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "blink",
+      "key": "blink0",
+      "index": 0,
+      "ms": 102.41,
+      "calls": 1,
+      "input": 198,
+      "output": 35,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "studio",
+      "task": "blink",
+      "key": "blink0",
+      "index": 0,
+      "ms": 98.2,
+      "calls": 1,
+      "input": 253,
+      "output": 257,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "studio",
+      "task": "pulse",
+      "key": "pulse0",
+      "index": 0,
+      "ms": 98.41,
+      "calls": 1,
+      "input": 254,
+      "output": 259,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        1001
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "pulse",
+      "key": "pulse0",
+      "index": 0,
+      "ms": 323.71,
+      "calls": 1,
+      "input": 199,
+      "output": 35,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        1001
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "pip",
+      "key": "pip0",
+      "index": 0,
+      "ms": 97.7,
+      "calls": 1,
+      "input": 711,
+      "output": 35,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "studio",
+      "task": "pip",
+      "key": "pip0",
+      "index": 0,
+      "ms": 100.64,
+      "calls": 1,
+      "input": 738,
+      "output": 253,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "icon",
+      "key": "icon1",
+      "index": 1,
+      "ms": 99.07,
+      "calls": 1,
+      "input": 116,
+      "output": 35,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "studio",
+      "task": "icon",
+      "key": "icon1",
+      "index": 1,
+      "ms": 100.28,
+      "calls": 1,
+      "input": 143,
+      "output": 251,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "studio",
+      "task": "blink",
+      "key": "blink1",
+      "index": 1,
+      "ms": 97.37,
+      "calls": 1,
+      "input": 253,
+      "output": 257,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "blink",
+      "key": "blink1",
+      "index": 1,
+      "ms": 98.46,
+      "calls": 1,
+      "input": 198,
+      "output": 35,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "pulse",
+      "key": "pulse1",
+      "index": 1,
+      "ms": 97.26,
+      "calls": 1,
+      "input": 199,
+      "output": 35,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        1001
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "studio",
+      "task": "pulse",
+      "key": "pulse1",
+      "index": 1,
+      "ms": 271.41,
+      "calls": 1,
+      "input": 254,
+      "output": 259,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        1001
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "studio",
+      "task": "pip",
+      "key": "pip1",
+      "index": 1,
+      "ms": 97.41,
+      "calls": 1,
+      "input": 738,
+      "output": 253,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "pip",
+      "key": "pip1",
+      "index": 1,
+      "ms": 93.39,
+      "calls": 1,
+      "input": 711,
+      "output": 35,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "studio",
+      "task": "icon",
+      "key": "icon-1",
+      "index": -1,
+      "ms": 118.95,
+      "calls": 1,
+      "input": 144,
+      "output": 253,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "lean",
+      "task": "icon",
+      "key": "icon-1",
+      "index": -1,
+      "ms": 104.21,
+      "calls": 1,
+      "input": 117,
+      "output": 36,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    }
+  ]
+}

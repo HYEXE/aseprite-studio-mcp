@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security report
+    url: https://github.com/HYEXE/aseprite-studio-mcp/security/advisories/new
+    about: Report security concerns privately. Do not post credentials or personal paths.

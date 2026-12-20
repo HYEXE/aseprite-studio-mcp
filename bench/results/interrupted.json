@@ -1,0 +1,87 @@
+{
+  "schema": 19455,
+  "tools": 22,
+  "samples": [
+    {
+      "index": 0,
+      "task": "icon",
+      "ms": 223.70491700000002,
+      "calls": 2,
+      "input": 199,
+      "output": 564,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 0,
+      "task": "blink",
+      "ms": 224.8985,
+      "calls": 2,
+      "input": 316,
+      "output": 568,
+      "durations": [
+        100,
+        180
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 0,
+      "task": "pulse",
+      "ms": 272.410834,
+      "calls": 2,
+      "input": 317,
+      "output": 570,
+      "durations": [
+        100,
+        1000
+      ],
+      "mismatch": 0,
+      "exact": false
+    },
+    {
+      "index": 0,
+      "task": "pip",
+      "ms": 218.65104199999996,
+      "calls": 2,
+      "input": 795,
+      "output": 564,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 1,
+      "task": "icon",
+      "ms": 225.10970799999996,
+      "calls": 2,
+      "input": 199,
+      "output": 564,
+      "durations": [
+        100
+      ],
+      "mismatch": 0,
+      "exact": true
+    },
+    {
+      "index": 1,
+      "task": "blink",
+      "ms": 220.95416700000033,
+      "calls": 2,
+      "input": 316,
+      "output": 568,
+      "durations": [
+        100,
+        180
+      ],
+      "mismatch": 0,
+      "exact": true
+    }
+  ]
+}

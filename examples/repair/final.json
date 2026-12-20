@@ -1,0 +1,101 @@
+{
+  "height": 32,
+  "palette": [
+    "#28203FFF",
+    "#FFCC75FF",
+    "#B9613CFF",
+    "#FFF6D9FF",
+    "#80DCD9FF",
+    "#A12D64FF",
+    "#FFAF99FF",
+    "#F6587BFF",
+    "#D23566FF"
+  ],
+  "width": 32,
+  "x": 0,
+  "y": 0,
+  "transparent": 560,
+  "visible": 464,
+  "unique": 9,
+  "histogram": [
+    {
+      "color": "#80DCD9FF",
+      "count": 106,
+      "share": 0.22844827586206898
+    },
+    {
+      "color": "#FFF6D9FF",
+      "count": 94,
+      "share": 0.2025862068965517
+    },
+    {
+      "color": "#28203FFF",
+      "count": 92,
+      "share": 0.19827586206896552
+    },
+    {
+      "color": "#F6587BFF",
+      "count": 76,
+      "share": 0.16379310344827586
+    },
+    {
+      "color": "#A12D64FF",
+      "count": 44,
+      "share": 0.09482758620689655
+    },
+    {
+      "color": "#FFAF99FF",
+      "count": 16,
+      "share": 0.034482758620689655
+    },
+    {
+      "color": "#B9613CFF",
+      "count": 12,
+      "share": 0.02586206896551724
+    },
+    {
+      "color": "#D23566FF",
+      "count": 12,
+      "share": 0.02586206896551724
+    },
+    {
+      "color": "#FFCC75FF",
+      "count": 12,
+      "share": 0.02586206896551724
+    }
+  ],
+  "histogramTruncated": false,
+  "unused": [],
+  "outside": {
+    "count": 0,
+    "samples": []
+  },
+  "partial": {
+    "count": 0,
+    "samples": []
+  },
+  "isolated": {
+    "count": 0,
+    "samples": []
+  },
+  "clusters": {
+    "count": 1,
+    "components": [
+      {
+        "area": 464,
+        "x": 4,
+        "y": 2,
+        "width": 24,
+        "height": 28
+      }
+    ]
+  },
+  "symmetry": {
+    "leftRight": 0,
+    "topBottom": 256
+  },
+  "edges": {
+    "leftRight": 0,
+    "topBottom": 0
+  }
+}

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="data:," /><title>
+    Aseprite Studio MCP • Orchard Village
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #faf6ed;
+      color: #27213b;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    main {
+      width: min(1150px, 94%);
+      margin: auto;
+      padding: 24px 12px 38px;
+    }
+    header,
+    footer,
+    .line,
+    .tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding-bottom: 20px;
+      border-bottom: 2px solid;
+    }
+    header strong {
+      font-size: 24px;
+      letter-spacing: -1px;
+    }
+    header span,
+    small,
+    .mono,
+    output,
+    footer {
+      font:
+        600 12px/1.6 ui-monospace,
+        monospace;
+      letter-spacing: 0.05em;
+    }
+    small,
+    header span {
+      color: #11665b;
+      text-transform: uppercase;
+    }
+    .intro {
+      margin: 34px 0 20px;
+    }
+    .intro p {
+      max-width: 490px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(35px, 5.5vw, 66px);
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.035em;
+    }
+    a {
+      color: #126657;
+      font-weight: 650;
+      text-underline-offset: 4px;
+    }
+    canvas,
+    img {
+      image-rendering: pixelated;
+      max-width: 100%;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      background: #28534c;
+      aspect-ratio: 5/3;
+    }
+    .stage {
+      background: #27213b;
+      color: #fff8ed;
+      border: 5px solid #27213b;
+      box-shadow: 5px 5px #ddcfbc;
+    }
+    .tools {
+      padding: 16px 12px 11px;
+    }
+    button {
+      background: #ffbe64;
+      border: none;
+      font-family: inherit;
+      color: #27213b;
+      cursor: pointer;
+      padding: 10px 20px;
+      min-width: 92px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+    input {
+      accent-color: #ffbe64;
+      cursor: pointer;
+    }
+    input[type="range"] {
+      flex: 1;
+      min-width: 105px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .under {
+      margin: 18px 0 48px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin: 16px 0 40px;
+    }
+    .card {
+      min-width: 0;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #efdfc8;
+      aspect-ratio: 1.65;
+      overflow: hidden;
+    }
+    .art img {
+      object-fit: contain;
+      width: 50%;
+      height: auto;
+    }
+    .art img:only-child {
+      width: 100%;
+    }
+    article:nth-child(2) .art {
+      background: #bce0d4;
+    }
+    article:last-child .art {
+      background: #282553;
+    }
+    footer {
+      border-top: 1px solid #a49d92;
+      padding-top: 20px;
+    }
+    .mono {
+      letter-spacing: 0;
+    }
+    .stage output {
+      min-width: 107px;
+    }
+    #mode {
+      color: #acede1;
+      min-width: 126px;
+    }
+    #brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    #brand img {
+      width: 48px;
+      background: #ffe3ab;
+      border-radius: 50%;
+    }
+    p {
+      font-size: 16px;
+    }
+    button:hover {
+      background: #ffdb99;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #e85b40;
+      outline-offset: 3px;
+    }
+    @media (max-width: 740px) {
+      main {
+        padding: 18px 4px;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .art {
+        max-height: 250px;
+      }
+      .art img {
+        max-height: 245px;
+      }
+      .tools {
+        padding: 10px 7px;
+        gap: 10px;
+      }
+      .tools input[type="range"] {
+        order: -1;
+        flex-basis: 100%;
+      }
+      #mode {
+        display: none;
+      }
+      .intro {
+        margin-top: 24px;
+      }
+      .under {
+        margin-bottom: 30px;
+      }
+      header span {
+        font-size: 11px;
+      }
+      header strong {
+        font-size: 21px;
+      }
+      header {
+        gap: 6px;
+      }
+      button {
+        padding: 8px;
+        min-width: 68px;
+      }
+      label {
+        font-size: 13px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong id="brand"
+        ><img data-src="Idle.gif" alt="" />Aseprite Studio MCP</strong
+      ><span id="version"></span>
+    </header>
+    <div class="intro line">
+      <div>
+        <small>01　/　Native tilemaps</small>
+        <h1>Orchard Village</h1>
+      </div>
+      <p>
+        Follow Pip on a delivery round. Pause and scrub to inspect each step, or
+        turn on the grid to see where the courier can walk.
+      </p>
+    </div>
+    <div class="stage">
+      <canvas
+        width="320"
+        height="192"
+        aria-label="Pip crossing Orchard Village on a stone road"
+      ></canvas>
+      <div class="tools">
+        <button id="play" type="button">Play</button
+        ><output id="counter"></output
+        ><input
+          id="scrub"
+          type="range"
+          aria-label="Animation frame"
+          min="1"
+          value="1"
+        /><label><input id="grid" type="checkbox" />Path grid</label
+        ><output id="mode"></output>
+      </div>
+    </div>
+    <div class="line under">
+      <span class="mono">320 × 192 · 16 px tiles · 124 frames · 10.16 s</span
+      ><a data-file="Pip-Orchard-Village.aseprite">Download village ↘</a>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="art">
+          <img data-src="Idle.gif" alt="Idle fox" /><img
+            data-src="Walk.gif"
+            alt="Walking fox"
+          />
+        </div>
+        <small>02　/　Animation</small>
+        <h2>Meet Pip</h2>
+        <p>
+          Six idle frames and eight walking frames share four layers. Inspect
+          the boots separately from the ground shadow.
+        </p>
+        <a data-file="Pip-Courier.aseprite">Download character ↘</a>
+      </article>
+      <article class="card">
+        <div class="art">
+          <img data-src="repair/before.png" alt="Potion before repair" /><img
+            data-src="repair/after.png"
+            alt="Potion after repair"
+          />
+        </div>
+        <small>03　/　Review</small>
+        <h2>Four pixels fixed</h2>
+        <p>
+          Compare the stray dot, two green pixels and a translucent highlight on
+          the left with the corrected potion on the right.
+        </p>
+        <a data-file="repair/elixir.aseprite">Download potion ↘</a>
+      </article>
+      <article class="card">
+        <div class="art">
+          <img data-src="lighthouse.png" alt="Sunset and lighthouse" />
+        </div>
+        <small>04　/　Drawing</small>
+        <h2>Last light</h2>
+        <p>
+          Rebuild a seaside beacon from rectangles, ellipses and polygons across
+          three editable layers.
+        </p>
+        <a data-file="lighthouse.aseprite">Download lighthouse ↘</a>
+      </article>
+    </div>
+    <footer>
+      <span>Aseprite Studio MCP　·　MIT　·　Independent project</span
+      ><span>Local playback　/　No server required</span>
+    </footer>
+  </main>
+  <script>
+    const data = "ASEPRITE_STUDIO_DATA";
+    const $ = (s) => document.querySelector(s);
+    for (const item of document.querySelectorAll("[data-src]"))
+      item.src = data.art[item.dataset.src];
+    for (const a of document.querySelectorAll("[data-file]")) {
+      a.href = data.art[a.dataset.file];
+      a.download = a.dataset.file.split("/").pop();
+    }
+    $("#version").textContent = data.version + "　/　Demo gallery";
+    const ctx = $("canvas").getContext("2d"),
+      tile = data.size;
+    const { route, map, sprites } = data;
+    let frame = 0,
+      playing = false,
+      last = 0,
+      elapsed = 0;
+    async function load(name) {
+      const img = new Image();
+      img.src = data.art["village/" + name];
+      await img.decode();
+      return img;
+    }
+    async function start() {
+      const [actor, ...atlases] = await Promise.all([
+        load(sprites.image),
+        ...map.tilesets.map((t) => load(t.image)),
+      ]);
+      const bg = document.createElement("canvas");
+      bg.width = 320;
+      bg.height = 192;
+      const b = bg.getContext("2d");
+      for (const layer of map.layers)
+        if (layer.visible)
+          layer.data.forEach((gid, i) => {
+            if (!gid) return;
+            const z = map.tilesets.findIndex(
+              (t) => gid >= t.firstgid && gid < t.firstgid + t.tilecount,
+            );
+            const t = map.tilesets[z],
+              id = gid - t.firstgid;
+            b.drawImage(
+              atlases[z],
+              (id % t.columns) * tile,
+              Math.floor(id / t.columns) * tile,
+              tile,
+              tile,
+              (i % map.width) * tile,
+              Math.floor(i / map.width) * tile,
+              tile,
+              tile,
+            );
+          });
+      const range = $("#scrub");
+      range.max = route.length;
+      function draw() {
+        const f = route[frame],
+          p = sprites.rects[f.pose - 1];
+        ctx.drawImage(bg, 0, 0);
+        if ($("#grid").checked)
+          data.navigation.walkable.forEach((ok, i) => {
+            const x = (i % map.width) * tile,
+              y = Math.floor(i / map.width) * tile;
+            ctx.fillStyle = ok ? "#38ffd957" : "#281d3555";
+            ctx.fillRect(x, y, tile, tile);
+            ctx.strokeStyle = "#ffffff70";
+            ctx.strokeRect(x + 0.5, y + 0.5, tile - 1, tile - 1);
+          });
+        ctx.drawImage(
+          actor,
+          p.x,
+          p.y,
+          p.width,
+          p.height,
+          f.left,
+          f.top,
+          p.width,
+          p.height,
+        );
+        if ($("#grid").checked) {
+          ctx.fillStyle = "#ed1660";
+          ctx.fillRect(f.x - 1, f.y - 1, 3, 3);
+        }
+        range.value = frame + 1;
+        $("#counter").value =
+          String(frame + 1).padStart(3, "0") + " / " + route.length;
+        $("#mode").value = "X " + f.x + "　Y " + f.y;
+      }
+      function play(on) {
+        playing = on;
+        $("#play").textContent = on ? "Pause" : "Play";
+        last = performance.now();
+      }
+      $("#play").onclick = () => play(!playing);
+      range.oninput = () => {
+        play(false);
+        frame = Number(range.value) - 1;
+        elapsed = 0;
+        draw();
+      };
+      $("#grid").onchange = draw;
+      function tick(now) {
+        if (playing && !document.hidden) {
+          elapsed += Math.max(0, now - last);
+          let dirty = false;
+          while (elapsed >= route[frame].ms) {
+            elapsed -= route[frame].ms;
+            frame = (frame + 1) % route.length;
+            dirty = true;
+          }
+          if (dirty) draw();
+        }
+        last = now;
+        requestAnimationFrame(tick);
+      }
+      document.addEventListener("visibilitychange", () => {
+        last = performance.now();
+      });
+      draw();
+      play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+      requestAnimationFrame(tick);
+    }
+    start().catch(() => {
+      $("#counter").value = "Asset error";
+    });
+  </script>
+</html>

@@ -1,0 +1,73 @@
+name: Beta release
+on:
+  push:
+    tags: ['v*-beta.*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish an existing beta tag to npm and GitHub
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: beta-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+  assemble:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run release:pack
+      - run: npm run release:smoke
+      - run: npm publish ./release/*.tgz --dry-run --ignore-scripts --access public --tag beta
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aseprite-studio-beta
+          path: release/*
+          if-no-files-found: error
+  publish:
+    needs: assemble
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref_type == 'tag' && github.repository == 'HYEXE/aseprite-studio-mcp'
+    runs-on: ubuntu-latest
+    environment: npm-beta
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aseprite-studio-beta
+          path: release
+      - name: Verify tag, assets and publish with npm OIDC
+        run: |
+          set -euo pipefail
+          (cd release && sha256sum --check SHA256SUMS.txt)
+          node scripts/publish-beta.mjs
+      - name: Create a GitHub prerelease from the same artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --prerelease --latest=false \
+            --title "Aseprite Studio MCP $GITHUB_REF_NAME" --notes-file docs/beta-notes.md

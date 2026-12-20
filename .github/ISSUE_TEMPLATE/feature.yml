@@ -1,0 +1,16 @@
+name: Feature request
+description: Propose a concrete drawing or automation workflow.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to create?
+      description: Which editor operation or client limitation is getting in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: How would you test it?
+      description: Give a small example with the intended pixels, frames or metadata.

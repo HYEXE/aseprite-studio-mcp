@@ -1,0 +1,37 @@
+name: Bug report
+description: Describe a reproducible Aseprite Studio MCP failure. Report security issues privately.
+title: "[Bug] "
+body:
+  - type: input
+    id: setup
+    attributes:
+      label: Versions
+      description: Include OS, architecture, Node, Aseprite, Aseprite Studio MCP and the MCP client.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this occur?
+      options:
+        - Setup or doctor
+        - Batch
+        - Live
+        - Compact
+        - Export or gallery
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction
+      description: Use a new test sprite. Redact personal paths and remove private data or credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+      description: Include the first unexpected result and whether it persists after reopening.
+    validations:
+      required: true

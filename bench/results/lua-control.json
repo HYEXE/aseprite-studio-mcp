@@ -1,0 +1,454 @@
+{
+  "label": "timingControl",
+  "repetitions": 5,
+  "servers": {
+    "matttRaw": {
+      "tools": 2,
+      "schema": 389,
+      "startup": 110.2,
+      "missing": {
+        "isError": true,
+        "text": "Aseprite exited with code 255 after 88 ms.\n--- stdout ---\nFile not found: \"<bench>/runs/timingControl/matttRaw/missing.aseprite\"\n<bench>/runs/timingCo"
+      }
+    }
+  },
+  "samples": [
+    {
+      "id": "matttRaw",
+      "task": "icon",
+      "key": "icon0",
+      "index": 0,
+      "ms": 94.78,
+      "calls": 1,
+      "input": 222,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "blink",
+      "key": "blink0",
+      "index": 0,
+      "ms": 89.62,
+      "calls": 1,
+      "input": 274,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pulse",
+      "key": "pulse0",
+      "index": 0,
+      "ms": 83.26,
+      "calls": 1,
+      "input": 275,
+      "output": 43,
+      "error": false,
+      "exact": false,
+      "durations": [
+        100,
+        1000
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pip",
+      "key": "pip0",
+      "index": 0,
+      "ms": 107.3,
+      "calls": 1,
+      "input": 763,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "icon",
+      "key": "icon1",
+      "index": 1,
+      "ms": 91.55,
+      "calls": 1,
+      "input": 222,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "blink",
+      "key": "blink1",
+      "index": 1,
+      "ms": 86.53,
+      "calls": 1,
+      "input": 274,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pulse",
+      "key": "pulse1",
+      "index": 1,
+      "ms": 287.3,
+      "calls": 1,
+      "input": 275,
+      "output": 43,
+      "error": false,
+      "exact": false,
+      "durations": [
+        100,
+        1000
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pip",
+      "key": "pip1",
+      "index": 1,
+      "ms": 84.59,
+      "calls": 1,
+      "input": 763,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "icon",
+      "key": "icon2",
+      "index": 2,
+      "ms": 87.43,
+      "calls": 1,
+      "input": 222,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "blink",
+      "key": "blink2",
+      "index": 2,
+      "ms": 99.06,
+      "calls": 1,
+      "input": 274,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pulse",
+      "key": "pulse2",
+      "index": 2,
+      "ms": 89.84,
+      "calls": 1,
+      "input": 275,
+      "output": 43,
+      "error": false,
+      "exact": false,
+      "durations": [
+        100,
+        1000
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pip",
+      "key": "pip2",
+      "index": 2,
+      "ms": 89.7,
+      "calls": 1,
+      "input": 763,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "icon",
+      "key": "icon3",
+      "index": 3,
+      "ms": 89.63,
+      "calls": 1,
+      "input": 222,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "blink",
+      "key": "blink3",
+      "index": 3,
+      "ms": 85.65,
+      "calls": 1,
+      "input": 274,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pulse",
+      "key": "pulse3",
+      "index": 3,
+      "ms": 89.15,
+      "calls": 1,
+      "input": 275,
+      "output": 43,
+      "error": false,
+      "exact": false,
+      "durations": [
+        100,
+        1000
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pip",
+      "key": "pip3",
+      "index": 3,
+      "ms": 254.41,
+      "calls": 1,
+      "input": 763,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "icon",
+      "key": "icon4",
+      "index": 4,
+      "ms": 94.7,
+      "calls": 1,
+      "input": 222,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "blink",
+      "key": "blink4",
+      "index": 4,
+      "ms": 95.61,
+      "calls": 1,
+      "input": 274,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pulse",
+      "key": "pulse4",
+      "index": 4,
+      "ms": 90.96,
+      "calls": 1,
+      "input": 275,
+      "output": 43,
+      "error": false,
+      "exact": false,
+      "durations": [
+        100,
+        1000
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pip",
+      "key": "pip4",
+      "index": 4,
+      "ms": 90.11,
+      "calls": 1,
+      "input": 763,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "icon",
+      "key": "icon5",
+      "index": 5,
+      "ms": 89.84,
+      "calls": 1,
+      "input": 222,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "blink",
+      "key": "blink5",
+      "index": 5,
+      "ms": 105.73,
+      "calls": 1,
+      "input": 274,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100,
+        180
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pulse",
+      "key": "pulse5",
+      "index": 5,
+      "ms": 98.16,
+      "calls": 1,
+      "input": 275,
+      "output": 43,
+      "error": false,
+      "exact": false,
+      "durations": [
+        100,
+        1000
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "pip",
+      "key": "pip5",
+      "index": 5,
+      "ms": 308.45,
+      "calls": 1,
+      "input": 763,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    },
+    {
+      "id": "matttRaw",
+      "task": "icon",
+      "key": "icon-1",
+      "index": -1,
+      "ms": 86.22,
+      "calls": 1,
+      "input": 223,
+      "output": 43,
+      "error": false,
+      "exact": true,
+      "durations": [
+        100
+      ],
+      "size": true,
+      "mismatch": 0
+    }
+  ]
+}
