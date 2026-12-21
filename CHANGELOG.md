@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0-beta.6 · Skill benchmark and Live animation
+
+- Add opt-in paired Codex trials with independent pixel scoring and cache-aware usage reports.
+- Extend the Agent Skill with Live animation checks and document a two-session Mochi creation and repair test.
+
 ## 0.9.0-beta.5 · Registry and Agent Skill
 
 - Bundle the Aseprite Studio skill and add a project-only installer for Codex, Claude Code, Cursor and Antigravity. Existing edited skills are preserved.

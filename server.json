@@ -8,12 +8,12 @@
     "source": "github"
   },
   "websiteUrl": "https://hyexe.github.io/aseprite-studio-mcp/",
-  "version": "0.9.0-beta.5",
+  "version": "0.9.0-beta.6",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "aseprite-studio-mcp",
-      "version": "0.9.0-beta.5",
+      "version": "0.9.0-beta.6",
       "transport": { "type": "stdio" }
     }
   ]

@@ -1,0 +1,213 @@
+{
+  "create": {
+    "input": 318836,
+    "cached": 300088,
+    "output": 2868,
+    "total": 321704,
+    "uncached": 21616,
+    "mcp": 12,
+    "hostExec": 12,
+    "counts": {
+      "live_status": 1,
+      "live_create": 1,
+      "live_analyze": 2,
+      "live_timeline": 4,
+      "live_motion": 4
+    },
+    "errors": 0,
+    "elapsedMs": 135971,
+    "calls": [
+      {
+        "tool": "live_status",
+        "status": "completed"
+      },
+      {
+        "tool": "live_create",
+        "status": "completed"
+      },
+      {
+        "tool": "live_analyze",
+        "status": "completed"
+      },
+      {
+        "tool": "live_timeline",
+        "status": "completed",
+        "changedPixels": 0
+      },
+      {
+        "tool": "live_timeline",
+        "status": "completed",
+        "changedPixels": 984
+      },
+      {
+        "tool": "live_timeline",
+        "status": "completed",
+        "changedPixels": 1007
+      },
+      {
+        "tool": "live_timeline",
+        "status": "completed",
+        "changedPixels": 994
+      },
+      {
+        "tool": "live_motion",
+        "status": "completed",
+        "tag": "Idle",
+        "findings": {
+          "empty": [],
+          "ground": [],
+          "timing": [],
+          "holds": []
+        },
+        "loopMs": 720
+      },
+      {
+        "tool": "live_motion",
+        "status": "completed",
+        "tag": "Walk",
+        "findings": {
+          "empty": [],
+          "ground": [],
+          "timing": [],
+          "holds": []
+        },
+        "loopMs": 800
+      },
+      {
+        "tool": "live_analyze",
+        "status": "completed"
+      },
+      {
+        "tool": "live_motion",
+        "status": "completed",
+        "tag": "Idle",
+        "findings": {
+          "empty": [],
+          "ground": [],
+          "timing": [],
+          "holds": []
+        },
+        "loopMs": 720
+      },
+      {
+        "tool": "live_motion",
+        "status": "completed",
+        "tag": "Walk",
+        "findings": {
+          "empty": [],
+          "ground": [],
+          "timing": [],
+          "holds": []
+        },
+        "loopMs": 800
+      }
+    ]
+  },
+  "repair": {
+    "input": 181527,
+    "cached": 166042,
+    "output": 779,
+    "total": 182306,
+    "uncached": 16264,
+    "mcp": 8,
+    "hostExec": 7,
+    "counts": {
+      "live_status": 1,
+      "live_motion": 4,
+      "live_analyze": 2,
+      "live_timeline": 1
+    },
+    "errors": 0,
+    "elapsedMs": 43725,
+    "calls": [
+      {
+        "tool": "live_status",
+        "status": "completed"
+      },
+      {
+        "tool": "live_motion",
+        "status": "completed",
+        "tag": "Idle",
+        "findings": {
+          "empty": [],
+          "ground": [],
+          "timing": [],
+          "holds": []
+        },
+        "loopMs": 720
+      },
+      {
+        "tool": "live_motion",
+        "status": "completed",
+        "tag": "Walk",
+        "findings": {
+          "empty": [],
+          "ground": [
+            7
+          ],
+          "timing": [
+            11
+          ],
+          "holds": []
+        },
+        "loopMs": 940
+      },
+      {
+        "tool": "live_analyze",
+        "status": "completed"
+      },
+      {
+        "tool": "live_timeline",
+        "status": "completed",
+        "changedPixels": 1,
+        "operations": [
+          {
+            "type": "patch",
+            "frame": 7,
+            "layer": [
+              1
+            ],
+            "x": 2,
+            "y": 23,
+            "rows": [
+              "_"
+            ]
+          },
+          {
+            "type": "duration",
+            "frame": 11,
+            "ms": 100
+          }
+        ]
+      },
+      {
+        "tool": "live_analyze",
+        "status": "completed"
+      },
+      {
+        "tool": "live_motion",
+        "status": "completed",
+        "tag": "Idle",
+        "findings": {
+          "empty": [],
+          "ground": [],
+          "timing": [],
+          "holds": []
+        },
+        "loopMs": 720
+      },
+      {
+        "tool": "live_motion",
+        "status": "completed",
+        "tag": "Walk",
+        "findings": {
+          "empty": [],
+          "ground": [],
+          "timing": [],
+          "holds": []
+        },
+        "loopMs": 800
+      }
+    ]
+  }
+}

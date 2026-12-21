@@ -1,6 +1,6 @@
 {
   "name": "aseprite-studio-mcp",
-  "version": "0.9.0-beta.5",
+  "version": "0.9.0-beta.6",
   "mcpName": "io.github.HYEXE/aseprite-studio-mcp",
   "description": "Create and review Aseprite pixel art, animation and tilemaps from local MCP clients.",
   "license": "MIT",
@@ -27,7 +27,7 @@
   "scripts": {
     "build": "tsc && node scripts/extension.mjs",
     "check": "tsc --noEmit && prettier --check src tests scripts examples/*.mjs server.mjs",
-    "test:unit": "npm run build && node --test tests/unit.test.mjs tests/setup.test.mjs tests/reliability.test.mjs",
+    "test:unit": "npm run build && node --test tests/unit.test.mjs tests/setup.test.mjs tests/reliability.test.mjs tests/skill-benchmark.test.mjs",
     "test:integration": "node tests/test.mjs",
     "test": "npm run test:unit && npm run test:integration",
     "prepack": "npm run build",
@@ -36,6 +36,8 @@
     "test:roundtrip": "node tests/roundtrip.mjs",
     "test:village": "node tests/village.mjs",
     "test:world-export": "node tests/world-export.mjs",
+    "bench:skill": "node bench/skill/run.mjs",
+    "bench:skill-report": "node bench/skill/report.mjs",
     "bench:report": "node bench/report.mjs",
     "test:portable": "node tests/portable.mjs",
     "doctor": "node server.mjs doctor",

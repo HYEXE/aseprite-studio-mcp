@@ -1,3 +1,5 @@
+[동일 모델 Agent Skill 비교 및 Mochi Live 검증](skill/README.md)
+
 # Aseprite MCP 비교 실험 · 0.8.0
 
 [브라우저용 비교표](results/index.html) · [요약표](results/SUMMARY.md) · [측정 420건 CSV](results/runs.csv) · [커밋 목록](revisions.json)

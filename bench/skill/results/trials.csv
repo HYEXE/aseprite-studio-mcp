@@ -1,0 +1,9 @@
+key,repeat,skill,pass,input,cached,output,total,uncached,mcp,hostExec,errors,reviewed,guarded,verified,compared,receipt,elapsedMs
+badge,1,false,true,121959,109480,456,122415,12935,4,5,0,false,true,true,false,false,32596
+badge,1,true,true,180814,166101,734,181548,15447,7,7,0,true,true,true,true,true,50083
+blink,1,true,true,161740,145709,707,162447,16738,11,6,0,true,true,true,true,true,35590
+blink,1,false,true,144218,131049,519,144737,13688,6,6,0,false,true,true,false,false,35406
+badge,2,true,true,152884,138813,628,153512,14699,7,6,0,true,true,true,true,true,37829
+badge,2,false,true,122041,109527,460,122501,12974,4,5,0,false,true,true,false,false,28485
+blink,2,false,true,144133,131157,527,144660,13503,6,6,0,false,true,true,true,false,35115
+blink,2,true,true,184520,168810,679,185199,16389,11,7,0,true,true,true,true,true,40343

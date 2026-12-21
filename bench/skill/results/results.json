@@ -1,0 +1,353 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "cli": "codex-cli 0.179.0",
+  "tools": [
+    "status",
+    "create",
+    "inspect",
+    "read_pixels",
+    "analyze",
+    "review",
+    "edit",
+    "compare_images",
+    "render",
+    "motion"
+  ],
+  "results": [
+    {
+      "key": "badge",
+      "repeat": 1,
+      "skill": false,
+      "elapsedMs": 32596,
+      "input": 121959,
+      "cached": 109480,
+      "output": 456,
+      "total": 122415,
+      "uncached": 12935,
+      "mcp": 4,
+      "errors": 0,
+      "counts": {
+        "create": 1,
+        "edit": 1,
+        "read_pixels": 2
+      },
+      "reviewed": false,
+      "guarded": true,
+      "verified": true,
+      "compared": false,
+      "receipt": false,
+      "pass": true,
+      "preserved": true,
+      "checks": [
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 81,
+          "possible": 81
+        },
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 81,
+          "possible": 81
+        }
+      ],
+      "hostExec": 5
+    },
+    {
+      "key": "badge",
+      "repeat": 1,
+      "skill": true,
+      "elapsedMs": 50083,
+      "input": 180814,
+      "cached": 166101,
+      "output": 734,
+      "total": 181548,
+      "uncached": 15447,
+      "mcp": 7,
+      "errors": 0,
+      "counts": {
+        "status": 1,
+        "create": 1,
+        "analyze": 2,
+        "review": 1,
+        "edit": 1,
+        "compare_images": 1
+      },
+      "reviewed": true,
+      "guarded": true,
+      "verified": true,
+      "compared": true,
+      "receipt": true,
+      "pass": true,
+      "preserved": true,
+      "checks": [
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 81,
+          "possible": 81
+        },
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 81,
+          "possible": 81
+        }
+      ],
+      "hostExec": 7
+    },
+    {
+      "key": "blink",
+      "repeat": 1,
+      "skill": true,
+      "elapsedMs": 35590,
+      "input": 161740,
+      "cached": 145709,
+      "output": 707,
+      "total": 162447,
+      "uncached": 16738,
+      "mcp": 11,
+      "errors": 0,
+      "counts": {
+        "status": 1,
+        "inspect": 2,
+        "analyze": 4,
+        "review": 1,
+        "edit": 1,
+        "compare_images": 2
+      },
+      "reviewed": true,
+      "guarded": true,
+      "verified": true,
+      "compared": true,
+      "receipt": true,
+      "pass": true,
+      "preserved": true,
+      "checks": [
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 126,
+          "possible": 126
+        },
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 126,
+          "possible": 126
+        }
+      ],
+      "hostExec": 6
+    },
+    {
+      "key": "blink",
+      "repeat": 1,
+      "skill": false,
+      "elapsedMs": 35406,
+      "input": 144218,
+      "cached": 131049,
+      "output": 519,
+      "total": 144737,
+      "uncached": 13688,
+      "mcp": 6,
+      "errors": 0,
+      "counts": {
+        "inspect": 1,
+        "read_pixels": 4,
+        "edit": 1
+      },
+      "reviewed": false,
+      "guarded": true,
+      "verified": true,
+      "compared": false,
+      "receipt": false,
+      "pass": true,
+      "preserved": true,
+      "checks": [
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 126,
+          "possible": 126
+        },
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 126,
+          "possible": 126
+        }
+      ],
+      "hostExec": 6
+    },
+    {
+      "key": "badge",
+      "repeat": 2,
+      "skill": true,
+      "elapsedMs": 37829,
+      "input": 152884,
+      "cached": 138813,
+      "output": 628,
+      "total": 153512,
+      "uncached": 14699,
+      "mcp": 7,
+      "errors": 0,
+      "counts": {
+        "status": 1,
+        "create": 1,
+        "analyze": 2,
+        "review": 1,
+        "edit": 1,
+        "compare_images": 1
+      },
+      "reviewed": true,
+      "guarded": true,
+      "verified": true,
+      "compared": true,
+      "receipt": true,
+      "pass": true,
+      "preserved": true,
+      "checks": [
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 81,
+          "possible": 81
+        },
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 81,
+          "possible": 81
+        }
+      ],
+      "hostExec": 6
+    },
+    {
+      "key": "badge",
+      "repeat": 2,
+      "skill": false,
+      "elapsedMs": 28485,
+      "input": 122041,
+      "cached": 109527,
+      "output": 460,
+      "total": 122501,
+      "uncached": 12974,
+      "mcp": 4,
+      "errors": 0,
+      "counts": {
+        "create": 1,
+        "edit": 1,
+        "read_pixels": 2
+      },
+      "reviewed": false,
+      "guarded": true,
+      "verified": true,
+      "compared": false,
+      "receipt": false,
+      "pass": true,
+      "preserved": true,
+      "checks": [
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 81,
+          "possible": 81
+        },
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 81,
+          "possible": 81
+        }
+      ],
+      "hostExec": 5
+    },
+    {
+      "key": "blink",
+      "repeat": 2,
+      "skill": false,
+      "elapsedMs": 35115,
+      "input": 144133,
+      "cached": 131157,
+      "output": 527,
+      "total": 144660,
+      "uncached": 13503,
+      "mcp": 6,
+      "errors": 0,
+      "counts": {
+        "inspect": 1,
+        "read_pixels": 2,
+        "edit": 1,
+        "compare_images": 2
+      },
+      "reviewed": false,
+      "guarded": true,
+      "verified": true,
+      "compared": true,
+      "receipt": false,
+      "pass": true,
+      "preserved": true,
+      "checks": [
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 126,
+          "possible": 126
+        },
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 126,
+          "possible": 126
+        }
+      ],
+      "hostExec": 6
+    },
+    {
+      "key": "blink",
+      "repeat": 2,
+      "skill": true,
+      "elapsedMs": 40343,
+      "input": 184520,
+      "cached": 168810,
+      "output": 679,
+      "total": 185199,
+      "uncached": 16389,
+      "mcp": 11,
+      "errors": 0,
+      "counts": {
+        "status": 1,
+        "inspect": 2,
+        "analyze": 3,
+        "motion": 1,
+        "review": 1,
+        "edit": 1,
+        "compare_images": 2
+      },
+      "reviewed": true,
+      "guarded": true,
+      "verified": true,
+      "compared": true,
+      "receipt": true,
+      "pass": true,
+      "preserved": true,
+      "checks": [
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 126,
+          "possible": 126
+        },
+        {
+          "shape": true,
+          "timing": true,
+          "pixels": 126,
+          "possible": 126
+        }
+      ],
+      "hostExec": 7
+    }
+  ]
+}
