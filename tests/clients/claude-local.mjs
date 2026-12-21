@@ -3,7 +3,7 @@
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { mkdtemp, readFile } from "node:fs/promises";
+import { mkdtemp, readFile, mkdir, cp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
@@ -11,21 +11,74 @@ const home = await mkdtemp(join(tmpdir(), "claude-studio-"));
 const config = resolve(process.argv[2]);
 const def = JSON.parse(await readFile(config, "utf8")).mcpServers;
 assert.deepEqual(Object.keys(def), ["aseprite-studio"]);
-const output = "claude-" + Date.now();
-const steps = [
-  ["status", {}],
-  [
-    "create",
-    {
-      output,
-      width: 4,
-      height: 4,
-      colors: { x: "#28AE91" },
-      patches: [{ layer: 1, frame: 1, x: 1, y: 1, rows: ["xx", "xx"] }],
-    },
-  ],
-  ["analyze", { source: output }],
-];
+const exercise = process.argv.includes("--skill");
+const output = exercise ? "Ruby" : "claude-" + Date.now();
+const fixed = "RubyFixed";
+const allowed = ["#352447", "#E64B65", "#FFF1C1"];
+const skillDir = join(home, ".claude", "skills", "aseprite-studio");
+if (exercise) {
+  await mkdir(skillDir, { recursive: true });
+  await cp(
+    join(import.meta.dirname, "../../skills/aseprite-studio"),
+    skillDir,
+    { recursive: true },
+  );
+}
+const plan = {
+  source: output,
+  colors: { r: allowed[1] },
+  guard: { maxPixels: 1 },
+};
+const steps = exercise
+  ? [
+      ["status", {}],
+      [
+        "create",
+        {
+          output,
+          width: 12,
+          height: 12,
+          colors: { k: allowed[0], r: allowed[1], w: allowed[2], x: "#00FF00" },
+          patches: [
+            {
+              layer: 1,
+              frame: 1,
+              x: 1,
+              y: 2,
+              rows: [
+                ".kkk..kkk.",
+                "kwrrkkrrrk",
+                "krrrrrrrrk",
+                "krrrxrrrrk",
+                ".krrrrrrk.",
+                "..krrrrk..",
+                "...krrk...",
+                "....kk....",
+              ],
+            },
+          ],
+        },
+      ],
+      ["analyze", { source: output, allowed }],
+      ["review", plan],
+      ["edit", { ...plan, output: fixed }],
+      ["analyze", { source: fixed, allowed }],
+      ["compare_images", { source: output, other: fixed }],
+    ]
+  : [
+      ["status", {}],
+      [
+        "create",
+        {
+          output,
+          width: 4,
+          height: 4,
+          colors: { x: "#28AE91" },
+          patches: [{ layer: 1, frame: 1, x: 1, y: 1, rows: ["xx", "xx"] }],
+        },
+      ],
+      ["analyze", { source: output }],
+    ];
 const found = [];
 const server = createServer(async (req, res) => {
   try {
@@ -39,6 +92,12 @@ const server = createServer(async (req, res) => {
     if (req.url.includes("count_tokens")) {
       res.end('{"input_tokens":10}');
       return;
+    }
+    if (exercise) {
+      assert.ok(
+        JSON.stringify(data.messages).includes("Pixel receipt"),
+        "Skill body missing from Claude messages",
+      );
     }
     const blocks = data.messages.flatMap((m) =>
       Array.isArray(m.content) ? m.content : [],
@@ -59,7 +118,20 @@ const server = createServer(async (req, res) => {
       const result = JSON.parse(text);
       if (i === 1) assert.equal(result.pixelAccess, true);
       if (i === 2) assert.equal(result.verified, true);
-      if (i === 3) assert.equal(result.visible, 4);
+      if (!exercise && i === 3) assert.equal(result.visible, 4);
+      if (exercise && i === 3) {
+        assert.equal(result.outside.count, 1);
+        const { x, y } = result.outside.samples[0];
+        plan.patches = [{ layer: 1, frame: 1, x, y, rows: ["r"] }];
+      }
+      if (exercise && i === 4) {
+        assert.equal(result.changedCelPixels, 1);
+        assert.ok(result.reviewId);
+        Object.assign(steps[4][1], plan, { reviewId: result.reviewId });
+      }
+      if (exercise && i === 5) assert.equal(result.verified, true);
+      if (exercise && i === 6) assert.equal(result.outside.count, 0);
+      if (exercise && i === 7) assert.equal(result.changes.count, 1);
       found.push(steps[i - 1][0]);
     }
     const name = tool && "mcp__aseprite-studio__" + tool[0];
@@ -131,9 +203,11 @@ try {
   const child = spawn(
     "claude",
     [
-      "--bare",
+      ...(exercise ? [] : ["--bare"]),
       "-p",
-      "Exercise the local Studio test tools.",
+      exercise
+        ? "/aseprite-studio Draw a heart and repair one off-palette pixel."
+        : "Exercise the local Studio test tools.",
       "--strict-mcp-config",
       "--mcp-config",
       config,
@@ -143,7 +217,7 @@ try {
       ...steps.map(([t]) => "mcp__aseprite-studio__" + t),
       "--no-session-persistence",
       "--max-turns",
-      "6",
+      exercise ? "12" : "6",
     ],
     {
       cwd: home,
@@ -157,14 +231,17 @@ try {
         ENABLE_TOOL_SEARCH: "false",
       },
       stdio: ["ignore", "pipe", "pipe"],
-      timeout: 45000,
+      timeout: 90000,
     },
   );
   for (const stream of [child.stdout, child.stderr])
     stream.on("data", (b) => console.log(b.toString().slice(0, 160)));
   const [code] = await once(child, "exit");
   assert.equal(code, 0);
-  assert.deepEqual(found, ["status", "create", "analyze"]);
+  assert.deepEqual(
+    found,
+    steps.map(([name]) => name),
+  );
   console.log("Claude Code local fixture verified", found);
 } finally {
   server.closeAllConnections();

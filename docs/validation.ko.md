@@ -1,5 +1,18 @@
 # 버전별 검증 범위
 
+## 0.9.0-beta.5 Agent Skill
+
+[시험 과제](skill.md)는 투명한 12×12 하트 안에 초록색 한 픽셀을 일부러 넣고, 허용한 세 색을 기준으로 분석한 뒤 복사본에서 오류를 수정하는 작업입니다. 원본 Ruby와 수정본 RubyFixed를 새 Aseprite 1.3.18.7 프로세스에서 열어 모든 RGBA 값을 비교했습니다.
+
+| 클라이언트 | Skill 사용 검증 방법 | 수정 위치 | 보존된 픽셀 |
+|---|---|---|---|
+| Codex CLI | 실제 모델, 명시적 Skill 호출과 Pixel receipt 확인 | (6, 5) | 143/144 |
+| Cursor Agent | 실제 모델, 명시적 Skill 호출과 Pixel receipt 확인 | (5, 5) | 143/144 |
+| Google Antigravity CLI | 실제 모델, SKILL.md 읽기와 Pixel receipt 확인 | (6, 5) | 143/144 |
+| Claude Code | 실제 CLI에서 슬래시 명령으로 Skill 본문이 전달됐는지 로컬 HTTP 응답기로 확인 | (5, 5) | 143/144 |
+
+네 클라이언트 모두 create, analyze, review, edit, 재분석, compare_images를 실행했습니다. Claude Code는 원격 모델을 호출하지 않았습니다. 재현하려면 별도 시험용 Claude MCP 설정 파일을 만들어 `node tests/clients/claude-local.mjs /absolute/path/to/.mcp.json --skill`을 실행합니다. 저장한 두 파일은 `aseprite -b --script-param before=Ruby.aseprite --script-param after=RubyFixed.aseprite --script tests/clients/skill-repair.lua`로 검사할 수 있습니다. 시험은 배치 편집에 한정됩니다.
+
 ## 0.9.0-beta.4 개발 검증
 
 macOS Apple Silicon과 Steam Aseprite 1.3.18.7(API 42)에서 각 CLI에 별도 출력 폴더를 지정했습니다. 파일 생성 후 독립된 편집기 프로세스가 모든 픽셀을 다시 읽었습니다. 아래 결과는 배치 도구 `status → create → analyze`에 해당합니다. 데스크톱 채팅과 네 모델의 Live 편집을 포함하지 않습니다.

@@ -116,3 +116,39 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Install public beta and verify digest, executable and MCP
         run: node scripts/verify-npm.mjs
+  registry:
+    needs: verify-install
+    if: github.repository == 'HYEXE/aseprite-studio-mcp' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Verify the official MCP publisher
+        env:
+          VERSION: v1.8.41
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          file=mcp-publisher_linux_amd64.tar.gz
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$VERSION/$file"
+          curl -fsSL --retry 3 "$url" -o "$file"
+          echo "19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  $file" | sha256sum --check
+          curl -fsSL --retry 3 "$url.sigstore.json" -o "$file.sigstore.json"
+          cosign verify-blob --bundle "$file.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$file"
+          tar xzf "$file" mcp-publisher
+      - name: Check exact npm version and publish to the MCP Registry
+        run: |
+          set -euo pipefail
+          publisher="$RUNNER_TEMP/mcp-publisher"
+          "$publisher" validate server.json
+          "$publisher" wait-for-npm --timeout 8m server.json
+          "$publisher" login github-oidc
+          "$publisher" publish

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.HYEXE/aseprite-studio-mcp",
+  "title": "Aseprite Studio MCP",
+  "description": "Draw, analyze and repair pixel art, animations and tilemaps in your local Aseprite.",
+  "repository": {
+    "url": "https://github.com/HYEXE/aseprite-studio-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://hyexe.github.io/aseprite-studio-mcp/",
+  "version": "0.9.0-beta.5",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "aseprite-studio-mcp",
+      "version": "0.9.0-beta.5",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

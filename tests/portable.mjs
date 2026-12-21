@@ -1,12 +1,12 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 const entry = resolve(process.env.TEST_SERVER || "server.mjs");
-const dir = await mkdtemp(join(tmpdir(), "Beta 작업 "));
+const dir = await realpath(await mkdtemp(join(tmpdir(), "Beta 작업 ")));
 const env = {
   ...process.env,
   ASEPRITE_CONFIG_DIR: join(dir, "config"),
@@ -41,9 +41,27 @@ try {
     JSON.parse(
       execFileSync(process.execPath, [entry, ...args], {
         env,
+        cwd: dir,
         encoding: "utf8",
       }),
     );
+  for (const [client, folder] of [
+    ["codex", ".agents"],
+    ["claude", ".claude"],
+    ["cursor", ".cursor"],
+    ["antigravity", ".agents"],
+  ]) {
+    const args = ["skill", "--client", client];
+    const first = client === "antigravity" ? "unchanged" : "installed";
+    const expected = join(dir, folder, "skills", "aseprite-studio");
+    assert.deepEqual(cli(...args, "--dry-run"), {
+      status: first === "unchanged" ? first : "preview",
+      target: expected,
+    });
+    assert.deepEqual(cli(...args), { status: first, target: expected });
+    assert.equal(cli(...args).status, "unchanged");
+  }
+  console.log("Project skills verified for four clients");
   assert.equal(cli("extension").status, "installed");
   assert.equal(cli("extension").status, "unchanged");
   for (const compact of [false, true]) {

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Aseprite Studio"
+  short_description: "Draw, inspect, and repair pixel art in Aseprite"
+  default_prompt: "Use $aseprite-studio to draw a small sprite, inspect its palette, and verify a repair in a new copy."

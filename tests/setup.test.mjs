@@ -182,3 +182,29 @@ test(
     assert.equal(await readFile(outside, "utf8"), "{}");
   },
 );
+
+test("project skill preview is read-only and installation preserves local edits", async (t) => {
+  const { installSkill } = await import("../dist/skill.js");
+  const { readdir, symlink, mkdir } = await import("node:fs/promises");
+  const root = await temp(t);
+  const { target } = await installSkill("codex", true, root);
+  assert.deepEqual(await readdir(root), []);
+  await installSkill("codex", false, root);
+  assert.equal(
+    (await installSkill("antigravity", false, root)).status,
+    "unchanged",
+  );
+  const file = join(target, "SKILL.md");
+  await writeFile(file, "local notes");
+  await assert.rejects(installSkill("codex", false, root), /preserved/);
+  assert.equal(await readFile(file, "utf8"), "local notes");
+  const other = join(root, "other");
+  await mkdir(other);
+  await symlink(
+    other,
+    join(root, ".cursor"),
+    process.platform === "win32" ? "junction" : "dir",
+  );
+  await assert.rejects(installSkill("cursor", false, root), /real directory/);
+  assert.deepEqual(await readdir(other), []);
+});

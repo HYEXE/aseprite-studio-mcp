@@ -3,7 +3,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { join } from "node:path";
 import assert from "node:assert/strict";
 export async function connect() {
-  const c = new Client({ name: "studio-animation", version: "0.9.0-beta.4" });
+  const c = new Client({ name: "studio-animation", version: "0.9.0-beta.5" });
   await c.connect(
     new StdioClientTransport({
       command: process.execPath,
@@ -26,7 +26,7 @@ export async function connect() {
     const s = r.structuredContent;
     if (name.startsWith("live_")) {
       assert.equal(s.ui, true);
-      assert.equal(s.studioVersion, "0.9.0-beta.4");
+      assert.equal(s.studioVersion, "0.9.0-beta.5");
       state = s;
     }
     return {

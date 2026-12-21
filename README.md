@@ -71,6 +71,10 @@ aseprite-studio-mcp doctor --client antigravity --project
 
 The npm package saves artwork in `~/Documents/Aseprite Studio` by default. Pass `--dir` when registering to choose another folder. [Other install options and troubleshooting](docs/install.md)
 
+### Add the Agent Skill
+
+Run `aseprite-studio-mcp skill --client codex` in your project. Substitute `claude`, `cursor` or `antigravity` for your client. Start a fresh session and ask the agent to use the Skill to check a sprite, review an edit and verify the saved difference. [Skill guide](docs/skill.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.HYEXE%2Faseprite-studio-mcp/versions/latest)
+
 ### Try a one-pixel edit
 
 Paste this into your agent with the default tool profile. Choose fresh names if the files already exist.
@@ -101,7 +105,7 @@ Try the [layered character](examples/Pip-Courier.aseprite). Ask your agent to ch
 
 ### Build the village in the banner
 
-Pip follows a **124-frame route** across two tile layers. Open the [editable village](examples/Pip-Orchard-Village.aseprite) in Aseprite or download the [offline player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.4/aseprite-studio-gallery.html) and turn on **Path grid** to inspect each step.
+Pip follows a **124-frame route** across two tile layers. Open the [editable village](examples/Pip-Orchard-Village.aseprite) in Aseprite or download the [offline player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.5/aseprite-studio-gallery.html) and turn on **Path grid** to inspect each step.
 
 [Tilemap guide](docs/maps.md) · [Tiled map](examples/village/map.tmj) · [Route data](examples/village/route.json) · [Full demo gallery](docs/gallery.md)
 

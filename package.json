@@ -1,6 +1,7 @@
 {
   "name": "aseprite-studio-mcp",
-  "version": "0.9.0-beta.4",
+  "version": "0.9.0-beta.5",
+  "mcpName": "io.github.HYEXE/aseprite-studio-mcp",
   "description": "Create and review Aseprite pixel art, animation and tilemaps from local MCP clients.",
   "license": "MIT",
   "bin": {
@@ -16,6 +17,8 @@
     "SECURITY.md",
     "CHANGELOG.md",
     "docs",
+    "skills/aseprite-studio",
+    "server.json",
     "examples"
   ],
   "engines": {

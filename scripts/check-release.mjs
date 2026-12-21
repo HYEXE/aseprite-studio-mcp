@@ -16,6 +16,23 @@ for (const k of [
 ])
   assert.deepEqual(p[k], lock[k], k);
 assert.equal(p.name, "aseprite-studio-mcp");
+const registry = json("server.json");
+assert.equal(p.mcpName, "io.github.HYEXE/" + p.name);
+assert.equal(registry.name, p.mcpName);
+assert.equal(registry.version, p.version);
+assert.equal(registry.repository.url, "https://github.com/HYEXE/" + p.name);
+assert.deepEqual(registry.packages, [
+  {
+    registryType: "npm",
+    identifier: p.name,
+    version: p.version,
+    transport: { type: "stdio" },
+  },
+]);
+assert.match(
+  read("skills/aseprite-studio/SKILL.md", "utf8"),
+  /^---\r?\nname: aseprite-studio\r?\ndescription: .+/,
+);
 assert.deepEqual(p.bin, { [p.name]: "server.mjs" });
 const slug = "HYEXE/" + p.name;
 const repo = "https://github.com/" + slug;

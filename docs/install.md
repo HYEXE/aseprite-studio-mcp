@@ -4,7 +4,7 @@ You need a scripting-enabled copy of Aseprite and Node 22.16 or newer. Use a sta
 
 ## Choose a distribution
 
-Install the current beta with `npm install -g --ignore-scripts aseprite-studio-mcp@beta`. To pin this release, use `aseprite-studio-mcp@0.9.0-beta.4` instead.
+Install the current beta with `npm install -g --ignore-scripts aseprite-studio-mcp@beta`. To pin this release, use `aseprite-studio-mcp@0.9.0-beta.5` instead.
 
 For a checkout run `npm ci --ignore-scripts` and `npm run build` from the repository root. Run `node server.mjs doctor` and substitute `node server.mjs` for `aseprite-studio-mcp` below. For example, use `node server.mjs install --client codex --dry-run`.
 
@@ -15,12 +15,14 @@ The CLI is aseprite-studio-mcp. The project keeps the MCP registration aseprite-
 Run these commands in the directory containing the .tgz. npm needs access to its registry for dependencies. If using PowerShell with script restrictions, the npm and installed executable .cmd shims can be used.
 
 ```sh
-npm install --global --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.4.tgz
+npm install --global --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.5.tgz
 aseprite-studio-mcp doctor
 aseprite-studio-mcp install --client codex --dry-run
 ```
 
 No installation hook edits your client configuration. Do not register a transient npx download. Use --dir with a stable writable local directory, preferably on a volume that supports hard links. Default artwork storage in the installed package is Documents/Aseprite Studio under the current home. The source checkout retains its sprites folder.
+
+After registration, add the optional [project Agent Skill](skill.md) for reviewed pixel edits.
 
 ## Client setup
 

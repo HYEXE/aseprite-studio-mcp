@@ -1,5 +1,5 @@
 -- Bundled with the shared drawing and palette modules at build time.
-local studioVersion="0.9.0-beta.4"
+local studioVersion="0.9.0-beta.5"
 local timer,base,busy
 local session=tostring(os.time())..'-'..tostring(math.random(10000000,99999999))
 local revision=0

@@ -71,6 +71,10 @@ aseprite-studio-mcp doctor --client antigravity --project
 
 npm 설치본은 기본적으로 홈 폴더 아래 `Documents/Aseprite Studio`에 그림을 저장합니다. 다른 폴더를 사용하려면 등록할 때 `--dir`로 지정하세요. [소스·배포 파일 설치 및 문제 해결](docs/install.md)
 
+### 전용 Agent Skill 추가하기
+
+프로젝트 폴더에서 `aseprite-studio-mcp skill --client codex`를 실행하세요. 다른 클라이언트라면 `codex`를 `claude`, `cursor` 또는 `antigravity`로 바꾸세요. 새 세션에서 Skill을 불러오면 그림 분석부터 수정 전 검토와 저장 후 비교까지 안내합니다. [설치와 사용 예제](docs/skill.md) · [공식 MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.HYEXE%2Faseprite-studio-mcp/versions/latest)
+
 ### 첫 작업으로 한 픽셀만 바꿔 보기
 
 기본 도구 구성에서 아래 문장을 에이전트에게 보내세요. 같은 이름의 파일이 이미 있다면 새 이름을 사용하세요.
@@ -101,7 +105,7 @@ npm 설치본은 기본적으로 홈 폴더 아래 `Documents/Aseprite Studio`�
 
 ### 배너 속 과수원 마을 만들기
 
-Pip은 두 개의 타일 레이어 위에서 **124프레임의 경로**를 따라 걷습니다. [마을 원본](examples/Pip-Orchard-Village.aseprite)을 Aseprite에서 열거나 [오프라인 플레이어](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.4/aseprite-studio-gallery.html)를 내려받아 **Path grid**를 켜고 발걸음을 따라가 보세요.
+Pip은 두 개의 타일 레이어 위에서 **124프레임의 경로**를 따라 걷습니다. [마을 원본](examples/Pip-Orchard-Village.aseprite)을 Aseprite에서 열거나 [오프라인 플레이어](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.5/aseprite-studio-gallery.html)를 내려받아 **Path grid**를 켜고 발걸음을 따라가 보세요.
 
 [타일맵 제작법](docs/maps.md) · [Tiled 지도](examples/village/map.tmj) · [이동 경로](examples/village/route.json) · [전체 데모 갤러리](docs/gallery.md)
 

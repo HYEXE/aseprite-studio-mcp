@@ -9,6 +9,7 @@ No arguments: stdio MCP server
 doctor [--client antigravity] [--project] [--name NAME] [--live [--recover]] [--compact] [--json] [--dir PATH]
 config --client codex|claude|cursor|antigravity [--dir PATH] [--compact] [--name NAME]
 install --client codex|claude|cursor|antigravity [--project] [--dir PATH] [--compact] [--name NAME] [--dry-run]
+skill --client codex|claude|cursor|antigravity [--dry-run] (current project only)
 extension [--dry-run]
 Default scope is user. --project supports Claude Code, Cursor and Antigravity.`;
 export async function main(argv: string[]) {
@@ -36,6 +37,7 @@ export async function main(argv: string[]) {
   const valid: Record<string, string[]> = {
     install: ["client", "project", "dir", "name", "compact", "dry-run"],
     config: ["client", "dir", "name", "compact"],
+    skill: ["client", "dry-run"],
     extension: ["dry-run"],
     doctor: [
       "live",
@@ -98,6 +100,12 @@ export async function main(argv: string[]) {
     !["codex", "claude", "cursor", "antigravity"].includes(v.client)
   )
     throw Error(help);
+  if (cmd === "skill") {
+    const { installSkill } = await import("./skill.js");
+    return console.log(
+      JSON.stringify(await installSkill(v.client, v["dry-run"]), null, 2),
+    );
+  }
   const reg = registration(dir, compact);
   if (cmd === "config" || (cmd === "install" && v["dry-run"]))
     return console.log(snippet(v.client, name, reg));

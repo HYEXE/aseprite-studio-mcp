@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-beta.5 · Registry and Agent Skill
+
+- Bundle the Aseprite Studio skill and add a project-only installer for Codex, Claude Code, Cursor and Antigravity. Existing edited skills are preserved.
+- Add the official MCP Registry manifest and publish through GitHub OIDC after public npm installation checks.
+- Verify the one-pixel repair workflow and independently read back both saved sprites.
+
+
 ## 0.9.0-beta.4 · Live recovery and registry verification
 
 - Compare server, installed extension and running Live versions. Check the session before sending operations. Update both components for Live.
