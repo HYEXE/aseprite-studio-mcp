@@ -1,0 +1,511 @@
+@font-face {
+  font-family: Inter;
+  src: url("./inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper: #fffbf5;
+  --ink: #271b18;
+  --rust: #c34707;
+  --sand: #f8ebda;
+  --peach: #ffe5c5;
+  --line: #877365;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+body {
+  width: min(92%, 1300px);
+  margin: auto;
+}
+a,
+button {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+a:hover,
+nav button:hover {
+  color: var(--rust);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #10737f;
+  outline-offset: 4px;
+}
+svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+header,
+nav,
+.brand,
+.actions,
+.actions a,
+figcaption,
+.controls,
+.clients,
+footer,
+.links,
+.languages {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  gap: 16px;
+}
+header {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: clamp(16px, 1.38vw, 20px);
+}
+.brand {
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: -0.05em;
+  font-weight: 850;
+  gap: 10px;
+}
+.brand img {
+  image-rendering: pixelated;
+  width: 1.85em;
+  height: auto;
+  margin-top: 0;
+}
+nav {
+  gap: clamp(22px, 2.65vw, 45px);
+  font-weight: 530;
+}
+.repo img {
+  display: block;
+}
+.languages {
+  gap: 5px;
+}
+.languages button {
+  padding: 6px 9px;
+  font-weight: 600;
+}
+.languages [aria-pressed="true"] {
+  background: var(--peach);
+  border-radius: 100px;
+  color: #ac3e05;
+}
+section {
+  display: grid;
+  align-items: center;
+  gap: 3.5%;
+  padding: clamp(42px, 3.5vw, 56px) 1%;
+  border-bottom: 1px solid var(--line);
+}
+#demo {
+  grid-template-columns: 42% 54.5%;
+}
+h1,
+h2,
+p,
+ol,
+figure {
+  margin: 0;
+}
+h1,
+h2 {
+  font-weight: 855;
+  letter-spacing: -0.065em;
+}
+h1 {
+  font-size: clamp(48px, 5.72vw, 81px);
+  line-height: 1.01;
+}
+h1 em {
+  color: var(--rust);
+  font-style: normal;
+}
+p {
+  font-size: clamp(18px, 1.72vw, 24px);
+  max-width: 23em;
+  line-height: 1.47;
+  color: #604c43;
+  margin: 24px 0 32px;
+  letter-spacing: -0.026em;
+}
+.actions {
+  gap: 14px;
+}
+.actions a {
+  justify-content: center;
+  gap: 0.45em;
+  border: 2px solid var(--ink);
+  padding: 0.76em 1.12em;
+  border-radius: 12px;
+  font-weight: 690;
+  font-size: clamp(17px, 1.45vw, 21px);
+  transition: transform 0.16s;
+}
+.actions .start,
+.clients [aria-pressed="true"] {
+  color: white;
+  background: var(--rust);
+  border-color: var(--rust);
+}
+.actions a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px var(--ink);
+}
+figure {
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  box-shadow: 8px 10px 0 #d8cbbf;
+  overflow: hidden;
+  background: var(--sand);
+  font:
+    600 clamp(14px, 1.14vw, 17px) ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+figcaption {
+  padding: 9px 14px;
+  gap: 9px;
+  border-bottom: 2px solid var(--ink);
+}
+figcaption svg {
+  color: var(--rust);
+  width: 23px;
+  height: 23px;
+}
+figcaption strong {
+  font-size: 1.11em;
+}
+figcaption span {
+  margin-left: auto;
+}
+.scene {
+  background: url("./village/Orchard.png") center/cover;
+  image-rendering: pixelated;
+}
+canvas {
+  width: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+.controls {
+  gap: 16px;
+  padding: 9px 14px;
+  border-top: 2px solid var(--ink);
+}
+.controls button,
+#copy {
+  display: grid;
+  place-items: center;
+  border: 1.6px solid;
+  border-radius: 7px;
+  width: 35px;
+  height: 34px;
+}
+.controls svg {
+  fill: currentColor;
+  stroke: none;
+  width: 18px;
+  height: 18px;
+}
+.controls button:hover,
+.controls [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+input[type="range"] {
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--rust);
+  margin: 0;
+  height: 28px;
+}
+#install {
+  grid-template-columns: 36% 60.5%;
+  padding-block: clamp(33px, 2.7vw, 40px);
+  border-color: var(--ink);
+}
+h2 {
+  font-size: clamp(34px, 3vw, 46px);
+  margin-bottom: 18px;
+}
+ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+  display: grid;
+  gap: 13px;
+  font-size: clamp(16px, 1.26vw, 19px);
+  letter-spacing: -0.018em;
+}
+li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  line-height: 1.45;
+}
+li:before {
+  counter-increment: step;
+  content: counter(step);
+  font-weight: 700;
+  background: var(--peach);
+  padding: 0.06em 0.55em;
+  border-radius: 7px;
+}
+.console {
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2c201c;
+  color: var(--paper);
+}
+.clients {
+  gap: 0.45em;
+  padding: 8px 10px;
+  background: #faf2e8;
+  color: var(--ink);
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 610;
+}
+.clients button {
+  padding: 0.55em 1em;
+  border-radius: 7px;
+}
+.clients button[aria-pressed="false"]:hover {
+  background: var(--peach);
+}
+.terminal {
+  position: relative;
+  padding: 1.4em 3.6em 1.4em 1.35em;
+  font-size: clamp(14px, 1.23vw, 18px);
+}
+code {
+  display: block;
+  padding-left: 1.4em;
+  position: relative;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+code + code {
+  margin-top: 0.52em;
+}
+code:before {
+  content: "$";
+  position: absolute;
+  left: 0;
+  color: #cfbba8;
+}
+code b {
+  font-weight: 550;
+  color: #ffad57;
+}
+#copy {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border-color: #bda99a;
+}
+#copy:hover {
+  background: #554037;
+}
+#notice:not(:empty) {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--sand);
+  color: var(--ink);
+  font-size: 14px;
+}
+footer {
+  padding: 24px 1% 32px;
+  font-size: 15px;
+  font-weight: 550;
+}
+small {
+  display: block;
+  font-size: 12px;
+  color: #765f52;
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.links {
+  gap: 1.4em;
+}
+:lang(ko) {
+  word-break: keep-all;
+}
+html:lang(ko) h1 {
+  line-height: 1.17;
+  font-size: min(5.15vw, 73px);
+}
+@media (max-width: 1040px) {
+  nav {
+    gap: 18px;
+  }
+  section {
+    padding-inline: 0;
+  }
+  .clients button {
+    padding-inline: 0.6em;
+  }
+  #install {
+    grid-template-columns: 34% 62.5%;
+  }
+  .actions a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 850px) {
+  body {
+    max-width: 690px;
+  }
+  #demo,
+  #install {
+    grid-template-columns: 100%;
+    gap: 32px;
+    padding-block: 36px;
+  }
+  .intro {
+    text-align: center;
+  }
+  h1,
+  html:lang(ko) h1 {
+    font-size: clamp(44px, 9vw, 68px);
+  }
+  p {
+    margin: 18px auto 24px;
+  }
+  .actions {
+    justify-content: center;
+  }
+  nav {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  footer {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+  }
+}
+@media (max-width: 630px) {
+  body {
+    width: 90%;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 9px;
+    position: relative;
+  }
+  nav {
+    width: 100%;
+    gap: 22px;
+    font-size: 15px;
+  }
+  .repo {
+    position: absolute;
+    top: 16px;
+    right: 0;
+  }
+  .languages {
+    margin-left: auto;
+  }
+  .brand {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  .languages button {
+    padding: 6px;
+  }
+  #demo,
+  #install {
+    gap: 24px;
+    padding-block: 32px;
+  }
+  h1,
+  html:lang(ko) h1 {
+    font-size: 11.2vw;
+  }
+  p {
+    font-size: 17px;
+  }
+  .actions {
+    gap: 9px;
+  }
+  .actions a {
+    padding: 0.74em 0.85em;
+    font-size: 15px;
+  }
+  .actions img {
+    width: 20px;
+    height: auto;
+  }
+  .controls,
+  figcaption {
+    padding: 7px 8px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  figure {
+    box-shadow: 5px 6px 0 #d8cbbf;
+    border-width: 2px;
+  }
+  .clients {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    padding: 6px;
+  }
+  .terminal {
+    padding: 20px 45px 24px 12px;
+  }
+  #copy {
+    right: 6px;
+    top: 8px;
+  }
+  .links {
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .actions a {
+    transition: none;
+  }
+}

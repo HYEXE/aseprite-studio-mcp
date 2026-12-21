@@ -22,3 +22,4 @@ coverage/
 *.tmp
 
 .agents/mcp_config.json
+/_site/

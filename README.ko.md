@@ -8,7 +8,7 @@
 [![CI](https://github.com/HYEXE/aseprite-studio-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HYEXE/aseprite-studio-mcp/actions/workflows/ci.yml)
 [![MIT 라이선스](https://img.shields.io/badge/license-MIT-5767a3)](https://github.com/HYEXE/aseprite-studio-mcp/blob/main/LICENSE)
 
-[English](README.md) · [설치](#빠른-시작) · [예제](#예제) · [Live](#실시간-편집) · [도구 안내](docs/operations.md)
+[English](README.md) · [데모](https://hyexe.github.io/aseprite-studio-mcp/?lang=ko) · [설치](#빠른-시작) · [예제](#예제) · [Live](#실시간-편집) · [도구 안내](docs/operations.md)
 
 </div>
 

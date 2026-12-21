@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aseprite Studio MCP — Pixel art with your AI agent</title>
+    <meta
+      name="description"
+      content="Draw sprites, review pixel edits and animate characters in Aseprite with Codex, Claude Code, Cursor or Google Antigravity. Try the Orchard Village demo."
+    />
+    <link rel="canonical" href="https://hyexe.github.io/aseprite-studio-mcp/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aseprite Studio MCP" />
+    <meta
+      property="og:description"
+      content="Draw, review and animate pixel art in your local Aseprite with an AI agent. Watch Pip explore Orchard Village and set up your client."
+    />
+    <meta
+      property="og:url"
+      content="https://hyexe.github.io/aseprite-studio-mcp/"
+    />
+    <meta
+      property="og:image"
+      content="https://hyexe.github.io/aseprite-studio-mcp/social.png"
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="Pip the fox courier walking through Orchard Village beneath the Aseprite Studio MCP title"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://hyexe.github.io/aseprite-studio-mcp/social.png"
+    />
+    <link rel="icon" href="./pip.png" />
+    <link
+      rel="preload"
+      href="./inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./studio.css" />
+    <script type="module" src="./studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><img width="48" height="48" src="./pip.png" alt="" />Aseprite Studio
+        MCP</a
+      >
+      <nav>
+        <a href="#demo" data-ko="데모">Demo</a>
+        <a href="#install" data-ko="설치">Install</a>
+        <a
+          href="https://github.com/HYEXE/aseprite-studio-mcp/blob/main/docs/operations.md"
+          data-ko="문서 ↗"
+          >Docs ↗</a
+        >
+        <div class="languages">
+          <button lang="en" aria-label="English" aria-pressed="true">EN</button>
+          /
+          <button lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
+        </div>
+        <a class="repo" href="https://github.com/HYEXE/aseprite-studio-mcp"
+          ><img src="./github.svg" alt="GitHub" width="30" height="30"
+        /></a>
+      </nav>
+    </header>
+    <main>
+      <section id="demo">
+        <div class="intro">
+          <h1>
+            <span data-ko="AI와 함께">Pixel art with</span><br /><span
+              data-ko="그리는 "
+              >your </span
+            ><em data-ko="픽셀 아트">AI agent.</em>
+          </h1>
+          <p
+            data-ko="내 컴퓨터의 Aseprite에서 스프라이트를 그리고, 바뀔 픽셀을 확인하고, 캐릭터를 움직여 보세요."
+          >
+            Draw sprites, review changes and animate characters in your local
+            Aseprite.
+          </p>
+          <div class="actions">
+            <a class="start" href="#install"
+              ><span data-ko="시작하기">Get started</span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+            ></a>
+            <a href="https://github.com/HYEXE/aseprite-studio-mcp"
+              ><img src="./github.svg" width="24" height="24" alt="" />GitHub</a
+            >
+          </div>
+        </div>
+        <figure>
+          <figcaption>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" stroke="none" d="M3 1h12l6 6v15H3z" />
+              <path stroke="white" d="M7 12h10M7 17h7M15 3v4h4" />
+            </svg>
+            <strong data-ko="과수원 마을">Orchard Village</strong>
+            <span data-ko="124프레임">124 frames</span>
+          </figcaption>
+          <div class="scene">
+            <canvas
+              width="320"
+              height="192"
+              role="img"
+              aria-label="Pip the fox walks along the stone road in Orchard Village"
+            ></canvas>
+          </div>
+          <div class="controls">
+            <button id="play" disabled aria-label="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3v18l15-9z" />
+              </svg>
+            </button>
+            <input
+              id="frame"
+              type="range"
+              min="1"
+              max="124"
+              value="29"
+              disabled
+              aria-label="Frame"
+            />
+            <span id="counter">029 / 124</span>
+            <button
+              id="grid"
+              aria-pressed="false"
+              aria-label="Path grid"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z" />
+              </svg>
+            </button>
+          </div>
+        </figure>
+      </section>
+      <section id="install">
+        <div>
+          <h2 data-ko="빠른 시작">Quick start</h2>
+          <ol>
+            <li>
+              <span data-ko="Node.js 22.16 이상과 Aseprite를 설치하세요."
+                >Install Node.js 22.16+ and Aseprite.</span
+              >
+            </li>
+            <li>
+              <span id="instructions"
+                >Choose your agent and run the commands in a terminal.</span
+              >
+            </li>
+            <li>
+              <span
+                data-ko="새 세션에서 “aseprite-studio로 16×16 사과를 그려 줘”라고 요청하세요."
+                >Start a new session and ask “Draw a 16×16 apple with
+                aseprite-studio.”</span
+              >
+            </li>
+          </ol>
+        </div>
+        <div class="console">
+          <div class="clients" role="group" aria-label="MCP client">
+            <button data-client="codex" aria-pressed="true">Codex</button>
+            <button data-client="claude" aria-pressed="false">
+              Claude Code
+            </button>
+            <button data-client="cursor" aria-pressed="false">Cursor</button>
+            <button data-client="antigravity" aria-pressed="false">
+              Antigravity
+            </button>
+          </div>
+          <div class="terminal">
+            <div id="commands">
+              <code
+                >npm install -g --ignore-scripts
+                <b>aseprite-studio-mcp@beta</b></code
+              ><code>aseprite-studio-mcp <b>doctor</b></code
+              ><code
+                >aseprite-studio-mcp
+                <b id="register">install --client codex</b></code
+              >
+            </div>
+            <button id="copy" aria-label="Copy commands">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="2" />
+                <path
+                  d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"
+                />
+              </svg>
+            </button>
+            <span role="status" id="notice"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>
+        Aseprite Studio MCP ·
+        <a href="https://github.com/HYEXE/aseprite-studio-mcp/blob/main/LICENSE"
+          >MIT License</a
+        >
+        <small
+          data-ko="HYEXE의 독립 프로젝트로 Aseprite 개발사와 제휴 관계가 없습니다."
+          >An independent project by HYEXE, unaffiliated with Aseprite.</small
+        >
+      </div>
+      <div class="links">
+        <a href="./gallery.html" data-ko="갤러리 ↗">Gallery ↗</a>
+        <a href="https://www.npmjs.com/package/aseprite-studio-mcp">npm ↗</a>
+        <a
+          id="docs"
+          href="https://github.com/HYEXE/aseprite-studio-mcp#readme"
+          data-ko="안내서 ↗"
+          >README ↗</a
+        >
+        <a
+          href="https://github.com/HYEXE/aseprite-studio-mcp/issues"
+          data-ko="이슈 ↗"
+          >Issues ↗</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>
