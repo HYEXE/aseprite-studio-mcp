@@ -1,3 +1,5 @@
+import pkg from "../package.json" with { type: "json" };
+import { acquire } from "./live-lock.js";
 import { navigation } from "./maps.js";
 import { motion } from "./motion.js";
 import { preview } from "./preview.js";
@@ -9,7 +11,6 @@ import {
   readFile,
   rename,
   unlink,
-  stat,
   lstat,
 } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
@@ -33,10 +34,35 @@ export async function live(
       unknown
     >,
 ): Promise<CallToolResult> {
+  if (op !== "live_status") {
+    const state = (await exchange("live_status", {})).structuredContent!;
+    if (state.studioVersion !== pkg.version)
+      throw Error(mismatch(state.studioVersion));
+    if (state.session !== args.session)
+      throw Error(
+        "Session changed. Call live_status and inspect the new target before editing.",
+      );
+  }
+  return exchange(op, args);
+}
+function mismatch(running: unknown) {
+  return (
+    "Live version mismatch: server " +
+    pkg.version +
+    ", running " +
+    String(running ?? "unknown") +
+    ". Install the matching extension, restart Aseprite and call live_status."
+  );
+}
+async function exchange(
+  op: string,
+  args: Parameters<typeof live>[1],
+): Promise<CallToolResult> {
   const key = randomUUID();
   const input = JSON.stringify({
     ...args,
     key,
+    serverVersion: pkg.version,
     op,
     untilTime: Math.floor(Date.now() / 1000) + 12,
   });
@@ -50,17 +76,11 @@ export async function live(
       ((folder.mode & 0o077) !== 0 || folder.uid !== process.getuid?.()))
   )
     throw Error("Use a private studio-live directory (0700)");
-  // Atomically serialize independent MCP instances. A killed owner cannot replay a timed-out edit.
-  try {
-    await writeFile(lock, key, { flag: "wx", mode: 0o600 });
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
-    if (Date.now() - (await stat(lock)).mtimeMs < 30000)
-      throw Error("Studio Live busy. Retry status later.");
-    throw Error(
-      "Stale studio-live/pending lock. Check that all clients stopped before removing it.",
-    );
-  }
+  const recovered = await acquire(
+    dir,
+    key,
+    op === "live_status" && args.recover === true,
+  );
   const tmp = join(dir, key + ".tmp");
   try {
     await remove(response);
@@ -83,6 +103,16 @@ export async function live(
       if (reply.key !== key) continue;
       if (!reply.ok) throw Error(String(reply.result));
       const info = reply.result;
+      if (op === "live_status") {
+        info.connection = {
+          serverVersion: pkg.version,
+          compatible: info.studioVersion === pkg.version,
+          recovered,
+          ...(info.studioVersion === pkg.version
+            ? {}
+            : { action: mismatch(info.studioVersion) }),
+        };
+      }
       const content: CallToolResult["content"] = [];
       if (op === "live_map")
         navigation(
@@ -119,7 +149,7 @@ export async function live(
       return { content, structuredContent: info };
     }
     throw Error(
-      "No Live reply. Check the extension and file prompts. Inspect current state before retrying edits.",
+      "No Live reply. Open Aseprite, enable Studio Live, check file prompts and ASEPRITE_CONFIG_DIR. Reconnect with live_status. Inspect the document before retrying edits.",
     );
   } finally {
     try {

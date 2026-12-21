@@ -3,7 +3,7 @@
  "displayName":"Aseprite Studio Live",
  "description":"Local MCP editing for the active RGB image layer",
  "author":{"name":"Aseprite Studio MCP contributors"},
- "version":"0.9.0-beta.3",
+ "version":"0.9.0-beta.4",
  "categories":["Scripts"],
  "contributes":{"scripts":[{"path":"bridge.lua"}]}
 }

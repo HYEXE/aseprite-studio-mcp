@@ -1,6 +1,6 @@
 # Aseprite Studio MCP demo gallery
 
-[Download the self-contained player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.3/aseprite-studio-gallery.html) or open **docs/gallery.html** from this checkout in a browser. Everything needed for playback is embedded. Each download button returns an editable Aseprite file.
+[Download the self-contained player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.4/aseprite-studio-gallery.html) or open **docs/gallery.html** from this checkout in a browser. Everything needed for playback is embedded. Each download button returns an editable Aseprite file.
 
 ## 01　Orchard Village
 

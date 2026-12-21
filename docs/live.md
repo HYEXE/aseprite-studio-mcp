@@ -6,7 +6,7 @@ Call live_status first. Only the specific read and write prompts for studio-live
 
 | Tool | Inputs and effects |
 |---|---|
-| live_status | Empty object. Lists sprite titles and IDs, UI and API version, session and active document metadata. unsaved identifies a tab without a filesystem path, not a dirty flag. |
+| live_status | Empty object or optional `recover: true`. Returns `connection.serverVersion`, `compatible`, `recovered` and an action for version mismatches. Lists sprite titles and IDs, UI and API version, session and active document metadata. unsaved identifies a tab without a filesystem path, not a dirty flag. |
 | live_create | session, width and height up to 512, optional base and palette. Opens a new unsaved RGB tab. |
 | live_analyze | session plus active id, revision, frame and layer path. Returns a PNG, palette analysis and optional compact grid. raw=true reads the current layer. |
 | live_edit | Same target plus maxPixels, colors, patches and/or draw from the [operation guide](operations.md). Each operation must name the active frame and layer. Uses working images before a single app.transaction. No changes outside a nonempty selection. |
@@ -17,7 +17,14 @@ Always copy the latest target values from a response. The outer layer is an arra
 
 ## Local transport
 
-The GUI checks a private studio-live directory under app.fs.userConfigPath every 120 ms at rest, switching to 25 ms for a short burst after a request. A targeted operation is ignored by nonmatching sessions. Initial discovery still uses one shared mailbox. Override ASEPRITE_CONFIG_DIR on the Node side for nonstandard installations. Only run one GUI instance per config directory. Multiple clients use an exclusive pending file. A competing request returns busy. Requests carry a unique key and a 12 second dispatch deadline. A timeout does not prove an edit failed. Recheck live_status and live_analyze before deciding whether to retry. No automatic replay. A new server can query the same running editor. A restarted editor requires a fresh session. After an unclean shutdown remove a stale pending file only when no client is active.
+The GUI checks a private studio-live directory under app.fs.userConfigPath every 120 ms at rest, switching to 25 ms for a short burst after a request. A targeted operation is ignored by nonmatching sessions. Initial discovery still uses one shared mailbox. Override ASEPRITE_CONFIG_DIR on the Node side for nonstandard installations. Only run one GUI instance per config directory. Multiple clients use an exclusive pending file. A competing request returns busy. Requests carry a unique key and a 12 second dispatch deadline. A timeout does not prove an edit failed. Recheck live_status and live_analyze before deciding whether to retry. No automatic replay. A new server can query the same running editor. A restarted editor requires a fresh session.
+
+## Diagnose and reconnect
+
+1. Run `aseprite-studio-mcp doctor --live`. If the installed files differ from this server, run `aseprite-studio-mcp extension` with this installation. Save your work and restart Aseprite. If only the running version is old, restart without reinstalling. Live operations require an exact version match.
+2. Check the Studio Live toggle, file prompts and config directory if there is no reply. A restarted editor needs a new session. Call `live_status` and inspect the current document. Never copy a previous revision into a new session.
+3. For an interrupted connection use `aseprite-studio-mcp doctor --live --recover` or `live_status` with `{"recover":true}`. Recovery checks the local hostname and PID, a minimum lock age of 30 seconds and the deadline and key of any request. It removes only a confirmed orphan lock and expired matching request, then requests fresh status. It never relaunches Aseprite, restores an old target or repeats an edit.
+4. Active clients, legacy locks without owner data, foreign hosts, unreadable files and mismatched requests block recovery. Inspect the mailbox manually after all clients have stopped. If the last edit timed out, inspect pixels before issuing another edit.
 
 ## Reproduce
 

@@ -19,6 +19,7 @@ export async function doctor(
   live: boolean,
   compact: boolean,
   target?: { name: string; project: boolean },
+  recover = false,
 ) {
   const checks: {
     name: string;
@@ -69,23 +70,37 @@ export async function doctor(
     }
   }
   let matched = false;
+  let disk = "missing";
   try {
-    matched = (
-      await Promise.all(
-        ["bridge.lua", "package.json"].map(async (f) =>
-          (await readFile(join(bundle, f))).equals(
-            await readFile(join(installed, f)),
+    const manifest = JSON.parse(
+      await readFile(join(installed, "package.json"), "utf8"),
+    );
+    disk = typeof manifest.version === "string" ? manifest.version : "invalid";
+    matched =
+      disk === pkg.version &&
+      (
+        await Promise.all(
+          ["package.json", "bridge.lua"].map(async (file) =>
+            (await readFile(join(bundle, file))).equals(
+              await readFile(join(installed, file)),
+            ),
           ),
-        ),
-      )
-    ).every(Boolean);
-  } catch {}
+        )
+      ).every(Boolean);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "ENOENT") disk = "unreadable";
+  }
   check(
     "extension",
     matched,
-    matched
-      ? installed
-      : "Optional. Run extension and restart Aseprite for Live.",
+    "server " +
+      pkg.version +
+      ", installed " +
+      disk +
+      (matched
+        ? ""
+        : (disk === pkg.version ? " (files differ)" : "") +
+          ". Run aseprite-studio-mcp extension and restart Aseprite."),
     !live,
   );
   let tmp: string | undefined;
@@ -207,17 +222,25 @@ export async function doctor(
     if (live) {
       stage = "live";
       if (compact) throw Error("Live requires full mode");
-      const s = (await call("live_status")).structuredContent;
+      const s = (await call("live_status", { recover })).structuredContent;
+      const connection = s?.connection as { recovered?: boolean } | undefined;
+      const ok = s?.ui === true && s.studioVersion === pkg.version;
       check(
         "live",
-        s?.ui === true && s.studioVersion === pkg.version,
-        s?.studioVersion === pkg.version
-          ? "Extension " + pkg.version
-          : "Restart Aseprite after installing " +
-              pkg.version +
-              " (running " +
-              s?.studioVersion +
-              ")",
+        ok,
+        "server " +
+          pkg.version +
+          ", installed " +
+          disk +
+          ", running " +
+          String(s?.studioVersion ?? "unknown") +
+          (ok
+            ? connection?.recovered
+              ? ". Recovered stale lock. Inspect the current document."
+              : ". Connected."
+            : matched
+              ? ". Restart Aseprite to load the installed extension."
+              : ". Update the extension and restart Aseprite."),
       );
     }
   } catch (e) {

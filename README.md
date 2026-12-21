@@ -1,6 +1,6 @@
 # Aseprite Studio MCP
 
-**Beta 3** adds automated releases with npm provenance. [See what changed](CHANGELOG.md) or [set up Google Antigravity](docs/antigravity.md).
+**Beta 4** checks Live versions before editing. Use `aseprite-studio-mcp doctor --live --recover` to reconnect after an interrupted request. [See what changed](CHANGELOG.md) or [set up Google Antigravity](docs/antigravity.md).
 
 **Draw a sprite, review the changed pixels, then save a new copy.** Aseprite Studio MCP connects MCP clients to your local Aseprite installation. Work on files in batch mode or on an open tab with the optional Live extension.
 
@@ -8,7 +8,7 @@
 
 ![Pip, a fox courier, standing on the stone road in Orchard Village](examples/Orchard.png)
 
-[Open the layered village](examples/Pip-Orchard-Village.aseprite) · [Download the offline player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.3/aseprite-studio-gallery.html) · [Build it from tiles](docs/maps.md)
+[Open the layered village](examples/Pip-Orchard-Village.aseprite) · [Download the offline player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.4/aseprite-studio-gallery.html) · [Build it from tiles](docs/maps.md)
 
 ## Try the beta
 
@@ -30,7 +30,7 @@ node server.mjs doctor
 node server.mjs install --client codex --dry-run
 ```
 
-**From the beta archive** use `npm install -g --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.3.tgz`. The CLI below assumes a global install. For source builds substitute `node server.mjs` for `aseprite-studio-mcp`.
+**From the beta archive** use `npm install -g --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.4.tgz`. The CLI below assumes a global install. For source builds substitute `node server.mjs` for `aseprite-studio-mcp`.
 
 | Client | Choose one registration | Check |
 |---|---|---|

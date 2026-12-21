@@ -1,4 +1,5 @@
 -- Bundled with the shared drawing and palette modules at build time.
+local studioVersion="0.9.0-beta.4"
 local timer,base,busy
 local session=tostring(os.time())..'-'..tostring(math.random(10000000,99999999))
 local revision=0
@@ -33,7 +34,7 @@ end
 local function state()
   track()
   local s=app.sprite
-  local result={studioVersion="0.9.0-beta.3",session=session,ui=app.isUIAvailable,version=tostring(app.version),apiVersion=app.apiVersion,tabs={}}
+  local result={studioVersion=studioVersion,session=session,ui=app.isUIAvailable,version=tostring(app.version),apiVersion=app.apiVersion,tabs={}}
   for _,tab in ipairs(app.sprites) do
     table.insert(result.tabs,{id=tab.id,title=app.fs.fileName(tab.filename),unsaved=app.fs.filePath(tab.filename)==""})
   end
@@ -119,6 +120,7 @@ local function apply(s,p)
 end
 local function dispatch(p)
   if p.op=="live_status" then return state() end
+  assert(p.serverVersion==studioVersion,"Live version mismatch. Update server and extension together.")
   assert(p.session==session,"Session changed")
   if p.op=="live_create" then
     local s=Sprite(p.width,p.height,ColorMode.RGB)

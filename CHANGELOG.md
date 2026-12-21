@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-beta.4 · Live recovery and registry verification
+
+- Compare server, installed extension and running Live versions. Check the session before sending operations. Update both components for Live.
+- Allow explicit recovery of expired local locks after the owning process exits. Recovery never repeats an edit.
+- Verify the public npm beta after publication using an isolated install, matching SHA-512 integrity and both MCP profiles. Retry temporary registry failures within a fixed limit.
+
 ## 0.9.0-beta.3 · Trusted publishing
 
 - Publish the same tested archive to npm and GitHub Prereleases from new beta tags. GitHub Actions uses npm trusted publishing and requests provenance.

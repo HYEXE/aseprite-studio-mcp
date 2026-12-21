@@ -1,5 +1,26 @@
 # 버전별 검증 범위
 
+## 0.9.0-beta.4 개발 검증
+
+macOS Apple Silicon과 Steam Aseprite 1.3.18.7(API 42)에서 각 CLI에 별도 출력 폴더를 지정했습니다. 파일 생성 후 독립된 편집기 프로세스가 모든 픽셀을 다시 읽었습니다. 아래 결과는 배치 도구 `status → create → analyze`에 해당합니다. 데스크톱 채팅과 네 모델의 Live 편집을 포함하지 않습니다.
+
+| 클라이언트 | 호출 방식 | 저장 결과 |
+|---|---|---|
+| Codex CLI 0.179.0 | 실제 모델, 시험용 세 도구의 호출 승인 | 8×8, 64픽셀 일치 |
+| Cursor Agent CLI 2026.12.15-99da7c2 | 실제 모델, 프로젝트에서 세 도구만 지정해 허용 | 8×8, 64픽셀 일치 |
+| Google Antigravity CLI 1.6.1 | 실제 모델, 세션에 한해 세 도구 허용 | 8×8, 64픽셀 일치 |
+| Claude Code 2.1.336 | 실제 CLI, 로컬 HTTP 응답으로 도구 순서 지정, 원격 모델 미호출 | 4×4, 16픽셀 일치 |
+
+Codex와 Cursor의 첫 비대화형 실행은 도구 승인이 없어 중단됐습니다. CLI 종료 코드와 별개로 도구 호출 성공과 출력 파일을 확인해야 합니다. 8×8 시험은 [Antigravity 가이드](antigravity.md)의 동일한 지시문과 `tests/clients/antigravity.lua`를 사용했습니다. Claude Code의 별도 실험은 `tests/clients/claude-local.mjs`에서 재현할 수 있습니다.
+
+`scripts/verify-npm.mjs`의 공개 레지스트리 검증은 기존 beta.3 아카이브 및 공개 태그에 대해 실행했습니다. 버전 지연, 404 및 네트워크 오류는 `tests/reliability.test.mjs`의 모의 응답으로 확인합니다. beta.4 태그의 실제 게시 후 작업은 해당 버전 게시 시 검증해야 합니다.
+
+### 실제 Live 연결 복구
+
+서버 beta.4와 실행 중인 beta.2 확장의 조합에서 `live_create`가 거부됐고 탭은 생성되지 않았습니다. beta.4 확장을 설치한 직후에는 설치 버전과 실행 버전 차이를 진단했습니다. 재시작 후에는 종료된 시험 프로세스가 만든 잠금 시간을 과거로 설정해 `doctor --live --recover`를 시험했습니다. 존재하지 않는 세션의 생성 요청도 별도로 거부되는지 확인했습니다.
+
+별도 시험 탭에 465픽셀을 그린 후 4픽셀을 고쳤습니다. 팔레트 이탈 3개, 고립 픽셀 1개, 반투명 픽셀 1개, 좌우 비대칭 4개가 모두 0이 됐습니다. 서로 겹칠 수 있는 지표입니다. 실행 취소와 재실행 후에는 각각 수정 전후의 전체 픽셀 배열을 비교했습니다.
+
 ## 0.9.0-beta.3 배포 경로
 
 [GitHub Actions 인증 점검](https://github.com/HYEXE/aseprite-studio-mcp/actions/runs/50644182356)에서 npm OIDC 인증과 패키지 설치를 확인했습니다. 실제 게시 결과는 [베타 배포 이력](https://github.com/HYEXE/aseprite-studio-mcp/actions/workflows/beta.yml)에서 버전별로 확인할 수 있습니다.

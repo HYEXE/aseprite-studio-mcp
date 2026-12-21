@@ -6,11 +6,11 @@
 
 ![과수원 마을의 돌길을 걷는 여우 배달부 Pip](examples/Orchard.png)
 
-[마을 원본](examples/Pip-Orchard-Village.aseprite) · [오프라인 갤러리 내려받기](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.3/aseprite-studio-gallery.html) · [타일맵 제작법](docs/maps.md)
+[마을 원본](examples/Pip-Orchard-Village.aseprite) · [오프라인 갤러리 내려받기](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.4/aseprite-studio-gallery.html) · [타일맵 제작법](docs/maps.md)
 
-## Beta 3 · 자동 배포와 출처 증명
+## Beta 4 · Live 연결 진단과 복구
 
-GitHub Actions에서 베타 패키지를 게시하고 npm에 빌드 출처를 기록합니다. 기존 MCP 도구와 등록 이름은 그대로 유지됩니다. [변경 기록](CHANGELOG.md)
+`aseprite-studio-mcp doctor --live`로 서버와 설치된 확장, 실행 중인 확장 버전을 비교합니다. 중단된 요청의 잠금이 남았다면 `--recover`를 추가하세요. 복구 후 문서 상태를 확인한 뒤 편집을 이어가세요. 기존 MCP 도구와 등록 이름은 그대로 유지됩니다. [변경 기록](CHANGELOG.md)
 
 ## Google Antigravity
 
@@ -41,7 +41,7 @@ node server.mjs install --client codex --dry-run
 배포 파일을 받았다면 다음 명령으로 설치합니다.
 
 ```sh
-npm install -g --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.3.tgz
+npm install -g --ignore-scripts ./aseprite-studio-mcp-0.9.0-beta.4.tgz
 aseprite-studio-mcp doctor
 ```
 

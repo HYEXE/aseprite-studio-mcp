@@ -267,8 +267,8 @@ const active = {
 };
 define(
   "live_status",
-  "Read open tabs and current GUI document. Use returned session plus active id, revision, frame and layer for every live call.",
-  {},
+  "Read GUI state. Use recover=true to reclaim an expired lock from a dead local server. Refresh session and target after reconnect. Never replay edits.",
+  { recover: z.boolean().optional() },
 );
 define("live_create", "Open a NEW unsaved RGB tab in the running editor.", {
   session,

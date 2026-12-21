@@ -6,7 +6,7 @@ import { extension, install, registration, snippet } from "./setup.js";
 import { doctor } from "./doctor.js";
 const help = `Aseprite Studio MCP · aseprite-studio-mcp
 No arguments: stdio MCP server
-doctor [--client antigravity] [--project] [--name NAME] [--live] [--compact] [--json] [--dir PATH]
+doctor [--client antigravity] [--project] [--name NAME] [--live [--recover]] [--compact] [--json] [--dir PATH]
 config --client codex|claude|cursor|antigravity [--dir PATH] [--compact] [--name NAME]
 install --client codex|claude|cursor|antigravity [--project] [--dir PATH] [--compact] [--name NAME] [--dry-run]
 extension [--dry-run]
@@ -23,6 +23,7 @@ export async function main(argv: string[]) {
       dir: { type: "string" },
       project: { type: "boolean" },
       live: { type: "boolean" },
+      recover: { type: "boolean" },
       json: { type: "boolean" },
       compact: { type: "boolean" },
       "dry-run": { type: "boolean" },
@@ -36,7 +37,16 @@ export async function main(argv: string[]) {
     install: ["client", "project", "dir", "name", "compact", "dry-run"],
     config: ["client", "dir", "name", "compact"],
     extension: ["dry-run"],
-    doctor: ["live", "json", "dir", "compact", "client", "project", "name"],
+    doctor: [
+      "live",
+      "recover",
+      "json",
+      "dir",
+      "compact",
+      "client",
+      "project",
+      "name",
+    ],
   };
   for (const key of Object.keys(v))
     if (!Object.hasOwn(valid, cmd) || !valid[cmd].includes(key))
@@ -53,6 +63,8 @@ export async function main(argv: string[]) {
   )
     throw Error("Invalid server name");
   if (cmd === "doctor") {
+    if (v.recover && (!v.live || compact))
+      throw Error("--recover requires --live in full mode");
     if (v.client && v.client !== "antigravity")
       throw Error("Targeted registration checks support --client antigravity");
     if ((v.project || v.name) && !v.client)
@@ -62,6 +74,7 @@ export async function main(argv: string[]) {
       !!v.live,
       compact,
       v.client ? { name, project: !!v.project } : undefined,
+      !!v.recover,
     );
     console.log(
       v.json
