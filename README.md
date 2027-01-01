@@ -97,6 +97,8 @@ The repair removes one stray pixel, restores an opaque highlight and replaces tw
 
 ### Animate Pip
 
+[Scrub Pip’s animation frames](https://hyexe.github.io/aseprite-studio-mcp/?lang=en#pip) or [explore the village layers](https://hyexe.github.io/aseprite-studio-mcp/?lang=en#village) in your browser.
+
 | Idle · 6 frames | Walk · 8 frames |
 | :---: | :---: |
 | ![Pip waiting](examples/Idle.gif) | ![Pip walking](examples/Walk.gif) |
@@ -105,7 +107,7 @@ Try the [layered character](examples/Pip-Courier.aseprite). Ask your agent to ch
 
 ### Build the village in the banner
 
-Pip follows a **124-frame route** across two tile layers. Open the [editable village](examples/Pip-Orchard-Village.aseprite) in Aseprite or download the [offline player](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.6/aseprite-studio-gallery.html) and turn on **Path grid** to inspect each step.
+Pip follows a **124-frame route** across two tile layers. Open the [editable village](examples/Pip-Orchard-Village.aseprite) in Aseprite or download the [offline player](https://raw.githubusercontent.com/HYEXE/aseprite-studio-mcp/main/docs/gallery.html) and turn on **Path grid** to inspect each step.
 
 [Tilemap guide](docs/maps.md) · [Tiled map](examples/village/map.tmj) · [Route data](examples/village/route.json) · [Full demo gallery](docs/gallery.md)
 

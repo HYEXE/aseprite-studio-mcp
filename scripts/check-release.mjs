@@ -1,3 +1,4 @@
+import { pinGallery } from "./gallery-link.mjs";
 import assert from "node:assert/strict";
 import { readFileSync as read, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -41,7 +42,7 @@ assert.equal(p.homepage, repo + "#readme");
 assert.equal(p.bugs.url, repo + "/issues");
 assert.equal(p.publishConfig.registry, "https://registry.npmjs.org/");
 for (const file of ["README.md", "README.ko.md", "docs/gallery.md"]) {
-  const text = read(file, "utf8");
+  const text = pinGallery(read(file, "utf8"), p.version);
   assert.ok(
     text.includes(
       repo +

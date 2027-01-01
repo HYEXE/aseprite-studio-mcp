@@ -1,5 +1,7 @@
 # Aseprite Studio MCP · 0.9.0-beta.6
 
+These instructions apply once the matching beta tag and npm package are published.
+
 Update the server and Live extension together. Batch tools and client registration names are unchanged.
 
 ## Skill benchmark and Live animation

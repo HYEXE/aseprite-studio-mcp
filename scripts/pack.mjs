@@ -1,3 +1,4 @@
+import { pinGallery } from "./gallery-link.mjs";
 import {
   readFileSync as read,
   writeFileSync as write,
@@ -40,7 +41,11 @@ try {
       return img + "[" + label + "](" + url + "/" + path + ")";
     },
   );
-  write(join(tmp, "README.md"), readme);
+  write(join(tmp, "README.md"), pinGallery(readme, pkg.version));
+  for (const file of ["README.ko.md", "docs/gallery.md"]) {
+    const path = join(tmp, file);
+    write(path, pinGallery(read(path, "utf8"), pkg.version));
+  }
   delete pkg.scripts;
   delete pkg.devDependencies;
   write(join(tmp, "package.json"), JSON.stringify(pkg, null, 2) + "\n");

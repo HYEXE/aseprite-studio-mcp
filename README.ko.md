@@ -89,6 +89,8 @@ npm 설치본은 기본적으로 홈 폴더 아래 `Documents/Aseprite Studio`�
 
 ## 예제
 
+브라우저에서 [Pip의 동작을 프레임별로 확인](https://hyexe.github.io/aseprite-studio-mcp/?lang=ko#pip)하거나 [마을의 타일 레이어와 이동 경로](https://hyexe.github.io/aseprite-studio-mcp/?lang=ko#village)를 살펴보세요.
+
 ### 물약병에서 네 픽셀만 고치기
 
 ![물약병 수정 전과 후, 바뀐 네 픽셀을 분홍색으로 표시한 비교 결과](examples/repair/compare.png)
@@ -105,7 +107,7 @@ npm 설치본은 기본적으로 홈 폴더 아래 `Documents/Aseprite Studio`�
 
 ### 배너 속 과수원 마을 만들기
 
-Pip은 두 개의 타일 레이어 위에서 **124프레임의 경로**를 따라 걷습니다. [마을 원본](examples/Pip-Orchard-Village.aseprite)을 Aseprite에서 열거나 [오프라인 플레이어](https://github.com/HYEXE/aseprite-studio-mcp/releases/download/v0.9.0-beta.6/aseprite-studio-gallery.html)를 내려받아 **Path grid**를 켜고 발걸음을 따라가 보세요.
+Pip은 두 개의 타일 레이어 위에서 **124프레임의 경로**를 따라 걷습니다. [마을 원본](examples/Pip-Orchard-Village.aseprite)을 Aseprite에서 열거나 [오프라인 플레이어](https://raw.githubusercontent.com/HYEXE/aseprite-studio-mcp/main/docs/gallery.html)를 내려받아 **Path grid**를 켜고 발걸음을 따라가 보세요.
 
 [타일맵 제작법](docs/maps.md) · [Tiled 지도](examples/village/map.tmj) · [이동 경로](examples/village/route.json) · [전체 데모 갤러리](docs/gallery.md)
 

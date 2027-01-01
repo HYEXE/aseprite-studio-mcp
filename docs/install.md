@@ -4,7 +4,7 @@ You need a scripting-enabled copy of Aseprite and Node 22.16 or newer. Use a sta
 
 ## Choose a distribution
 
-Install the current beta with `npm install -g --ignore-scripts aseprite-studio-mcp@beta`. To pin this release, use `aseprite-studio-mcp@0.9.0-beta.6` instead.
+Install the current beta with `npm install -g --ignore-scripts aseprite-studio-mcp@beta`. The checkout may be ahead of npm. Run `npm view aseprite-studio-mcp@beta version` to find the published version before pinning it.
 
 For a checkout run `npm ci --ignore-scripts` and `npm run build` from the repository root. Run `node server.mjs doctor` and substitute `node server.mjs` for `aseprite-studio-mcp` below. For example, use `node server.mjs install --client codex --dry-run`.
 

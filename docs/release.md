@@ -26,7 +26,7 @@ This command is a simulation. It does not check ownership. Never publish the rep
 
 ## Publish only with explicit approval
 
-Update the versions in package.json, package-lock.json, extension/package.json, the bridge and tests/session.mjs. Update notes and tagged links, run npm run gallery, then review the diff. On main, run `gh workflow run beta.yml --ref main -f publish=false`. Check both the assemble job and verify-oidc job. The latter uses a pinned npm CLI and requires positive confirmation of OIDC exchange because anonymous reads can succeed. Review the probe when upgrading npm. Neither job can run the release step.
+Update the versions in package.json, package-lock.json, extension/package.json, the bridge and tests/session.mjs. Update notes and tagged links. Keep the raw main gallery URL in both READMEs and docs/gallery.md so the packer can pin the matching release asset. Run npm run gallery and review the diff. On main, run `gh workflow run beta.yml --ref main -f publish=false`. Check both the assemble job and verify-oidc job. The latter uses a pinned npm CLI and requires positive confirmation of OIDC exchange because anonymous reads can succeed. Review the probe when upgrading npm. Neither job can run the release step.
 
 **Pushing a new matching beta tag authorizes publication.** After approval, tag the reviewed commit with v followed by the exact new beta version. Push one tag at a time. CI, assembly, smoke testing and dry run precede publication. The publish job checks the archive, rejects older unpublished versions, publishes the tarball with provenance to beta and creates a GitHub prerelease. Verify the npm dist-tags and GitHub assets afterward. The original v0.9.0-beta.2 used manual bootstrap and retains its original workflow.
 

@@ -34,7 +34,6 @@ export function measure(events) {
       !i.result?.is_error &&
       i.result?.structured_content,
   );
-  const response = successes.map((i) => i.result.structured_content);
   const edits = successes.filter((i) => i.tool === "edit");
   const reviewed =
     edits.length > 0 &&
@@ -86,7 +85,11 @@ export function measure(events) {
     verified:
       edits.length > 0 &&
       edits.every((e) => e.result.structured_content.verified === true),
-    compared: response.some((r) => r.changes?.count === 1),
+    compared: successes.some(
+      (i) =>
+        i.tool === "compare_images" &&
+        i.result.structured_content.changes?.count === 1,
+    ),
     receipt: completed.some(
       (i) => i.type === "agent_message" && /pixel receipt/i.test(i.text),
     ),

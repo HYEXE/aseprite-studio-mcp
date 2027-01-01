@@ -16,6 +16,34 @@ for (const key of ["badge", "blink"])
         1,
       );
 for (const r of results) {
+  for (const value of [
+    r.input,
+    r.cached,
+    r.output,
+    r.mcp,
+    r.errors,
+    ...Object.values(r.counts),
+  ])
+    assert.ok(Number.isSafeInteger(value) && value >= 0);
+  assert.ok(r.cached <= r.input && r.errors <= r.mcp);
+  assert.equal(typeof r.preserved, "boolean");
+  assert.equal(r.checks.length, 2);
+  for (const check of r.checks) {
+    assert.equal(check.possible, r.key === "badge" ? 81 : 126);
+    assert.ok(
+      Number.isInteger(check.pixels) &&
+        check.pixels >= 0 &&
+        check.pixels <= check.possible,
+    );
+    assert.equal(typeof check.shape, "boolean");
+    assert.equal(typeof check.timing, "boolean");
+  }
+  assert.equal(
+    r.pass,
+    r.preserved &&
+      r.checks.every((c) => c.shape && c.timing && c.pixels === c.possible),
+  );
+  if (r.compared) assert.ok(r.counts.compare_images > 0);
   assert.equal(r.total, r.input + r.output);
   assert.equal(r.uncached, r.total - r.cached);
   assert.equal(
