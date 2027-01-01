@@ -89,6 +89,8 @@ npm 설치본은 기본적으로 홈 폴더 아래 `Documents/Aseprite Studio`�
 
 ## 예제
 
+브라우저에서 [Pip의 동작을 프레임별로 확인](https://hyexe.github.io/aseprite-studio-mcp/?lang=ko#pip)하거나 [마을의 타일 레이어와 이동 경로](https://hyexe.github.io/aseprite-studio-mcp/?lang=ko#village)를 살펴보세요.
+
 ### 물약병에서 네 픽셀만 고치기
 
 ![물약병 수정 전과 후, 바뀐 네 픽셀을 분홍색으로 표시한 비교 결과](examples/repair/compare.png)

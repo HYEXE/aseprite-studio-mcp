@@ -47,63 +47,51 @@
   </head>
   <body>
     <header>
-      <a class="brand" href="./"
-        ><img width="48" height="48" src="./pip.png" alt="" />Aseprite Studio
-        MCP</a
-      >
-      <nav>
-        <a href="#demo" data-ko="데모">Demo</a>
-        <a href="#install" data-ko="설치">Install</a>
-        <a
-          href="https://github.com/HYEXE/aseprite-studio-mcp/blob/main/docs/operations.md"
-          data-ko="문서 ↗"
-          >Docs ↗</a
+      <div class="wrap bar">
+        <a class="brand" href="#demo"
+          ><img src="pip.png" alt="" width="54" height="54" />Aseprite Studio
+          MCP</a
         >
-        <div class="languages">
-          <button lang="en" aria-label="English" aria-pressed="true">EN</button>
-          /
-          <button lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
-        </div>
-        <a class="repo" href="https://github.com/HYEXE/aseprite-studio-mcp"
-          ><img src="./github.svg" alt="GitHub" width="30" height="30"
-        /></a>
-      </nav>
+        <nav>
+          <a class="wide" href="#pip" data-ko="작품">Showcase</a>
+          <a
+            class="wide"
+            href="https://github.com/HYEXE/aseprite-studio-mcp/blob/main/docs/operations.md"
+            data-ko="문서 ↗"
+            >Docs ↗</a
+          >
+          <a class="github" href="https://github.com/HYEXE/aseprite-studio-mcp"
+            ><img src="github.svg" alt="GitHub" width="20" height="20" /><span
+              aria-hidden="true"
+              >GitHub ↗</span
+            ></a
+          >
+          <div class="languages">
+            <button lang="en" aria-label="English">EN</button> /
+            <button lang="ko" aria-label="한국어">KO</button>
+          </div>
+          <a class="installLink" href="#install" data-ko="설치 ↓">Install ↓</a>
+        </nav>
+      </div>
     </header>
     <main>
-      <section id="demo">
-        <div class="intro">
-          <h1>
-            <span data-ko="AI와 함께">Pixel art with</span><br /><span
-              data-ko="그리는 "
-              >your </span
-            ><em data-ko="픽셀 아트">AI agent.</em>
-          </h1>
+      <section id="demo" class="wrap hero">
+        <div>
+          <h1>Aseprite<br />Studio MCP<span>.</span></h1>
           <p
-            data-ko="내 컴퓨터의 Aseprite에서 스프라이트를 그리고, 바뀔 픽셀을 확인하고, 캐릭터를 움직여 보세요."
+            data-ko="AI 에이전트와 함께 Aseprite에서 캐릭터를 그리고, 움직임을 만들고, 타일로 마을을 지어 보세요."
           >
-            Draw sprites, review changes and animate characters in your local
-            Aseprite.
+            Draw sprites, animate characters and build tilemaps in Aseprite with
+            your AI agent.
           </p>
           <div class="actions">
-            <a class="start" href="#install"
-              ><span data-ko="시작하기">Get started</span
-              ><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3v18m-7-7 7 7 7-7" /></svg
-            ></a>
-            <a href="https://github.com/HYEXE/aseprite-studio-mcp"
-              ><img src="./github.svg" width="24" height="24" alt="" />GitHub</a
+            <a class="primary" href="#install" data-ko="시작하기 →"
+              >Get started →</a
             >
+            <a href="#pip" data-ko="둘러보기 ↓">Explore ↓</a>
           </div>
         </div>
         <figure>
-          <figcaption>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" stroke="none" d="M3 1h12l6 6v15H3z" />
-              <path stroke="white" d="M7 12h10M7 17h7M15 3v4h4" />
-            </svg>
-            <strong data-ko="과수원 마을">Orchard Village</strong>
-            <span data-ko="124프레임">124 frames</span>
-          </figcaption>
           <div class="scene">
             <canvas
               width="320"
@@ -141,13 +129,215 @@
           </div>
         </figure>
       </section>
-      <section id="install">
+      <div class="stats">
+        <div class="wrap">
+          <a href="#pip"
+            ><i class="foxIcon"></i
+            ><span
+              ><b>8</b><small data-ko="걷기 프레임">Walk frames</small></span
+            ></a
+          >
+          <a href="#village"
+            ><i class="treeIcon"></i
+            ><span
+              ><b>124</b><small data-ko="이동 프레임">Route frames</small></span
+            ></a
+          >
+          <a href="#repair"
+            ><img src="after.png" alt="" /><span
+              ><b>4</b
+              ><small data-ko="수정한 픽셀">Pixels repaired</small></span
+            ></a
+          >
+        </div>
+      </div>
+      <section id="pip" class="peach">
+        <div class="wrap pad">
+          <div class="split">
+            <div class="copy">
+              <p class="kicker" data-ko="01 / 캐릭터 애니메이션">
+                01 / Character animation
+              </p>
+              <h2 data-ko="여우 배달부 Pip">Meet Pip</h2>
+              <p
+                data-ko="꼬리가 흔들리고 부츠가 번갈아 땅을 딛습니다. 48×48 픽셀 안에서 대기 6장과 걷기 8장이 어떻게 이어지는지 살펴보세요."
+              >
+                Watch the tail swing and the boots trade places. Six idle frames
+                and eight walking frames bring this 48 × 48 pixel courier to
+                life.
+              </p>
+              <div class="choices" id="clips">
+                <button data-clip="idle" data-ko="대기">Idle</button>
+                <button data-clip="walk" data-ko="걷기">Walk</button>
+                <button data-clip="onion" data-ko="어니언 스킨">
+                  Onion skin
+                </button>
+              </div>
+              <p class="fine" id="clipText"></p>
+            </div>
+            <div class="character">
+              <canvas
+                width="48"
+                height="48"
+                id="pose"
+                role="img"
+                aria-label="Pip"
+              ></canvas>
+            </div>
+          </div>
+          <div class="timeline">
+            <button id="animPlay" aria-label="Pause">Ⅱ</button>
+            <div id="strip"></div>
+            <span id="poseCount">1 / 8</span>
+          </div>
+          <div class="links">
+            <a
+              href="https://github.com/HYEXE/aseprite-studio-mcp/blob/main/examples/Pip-Courier.aseprite"
+              data-ko="Pip 원본 파일 ↗"
+              >Pip source file ↗</a
+            ><a
+              href="https://github.com/HYEXE/aseprite-studio-mcp/blob/main/examples/fox.mjs"
+              data-ko="그리기 코드 ↗"
+              >Drawing code ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="village">
+        <div class="sticky">
+          <div class="wrap split">
+            <div class="copy">
+              <p class="kicker" data-ko="02 / 과수원 마을">
+                02 / Orchard Village
+              </p>
+              <h2 id="mapTitle">Orchard Village</h2>
+              <p id="mapText"></p>
+              <div class="choices" id="layers">
+                <button data-layer="0" data-ko="지형">Terrain</button>
+                <button data-layer="1" data-ko="건물">Scenery</button>
+                <button data-layer="2" data-ko="길">Grid</button>
+                <button data-layer="3" data-ko="이동">Route</button>
+              </div>
+              <a
+                class="mapFile"
+                href="https://github.com/HYEXE/aseprite-studio-mcp/blob/main/examples/Pip-Orchard-Village.aseprite"
+                data-ko="마을 원본 ↗"
+                >Village source ↗</a
+              >
+              <a href="#repair" class="skip" data-ko="다음 작품 ↓"
+                >Next example ↓</a
+              >
+            </div>
+            <figure class="world">
+              <div class="scene">
+                <canvas
+                  id="map"
+                  width="320"
+                  height="192"
+                  role="img"
+                  aria-label="Orchard Village"
+                ></canvas>
+              </div>
+              <figcaption>
+                <span id="layerName"></span><span>20 × 12 · 16 px</span>
+              </figcaption>
+              <div class="progress"><div></div></div>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="repair">
+        <div class="wrap pad split">
+          <div class="copy">
+            <p class="kicker" data-ko="03 / 픽셀 비교">03 / Pixel comparison</p>
+            <h2 data-ko="딱 네 픽셀만">Just four pixels</h2>
+            <p
+              data-ko="병 밖에 튄 픽셀 하나를 지우고, 반사광 하나를 복원하고, 초록색 두 점을 분홍색으로 고쳤습니다. 원본과 수정본의 차이를 확인하세요."
+            >
+              Remove one stray pixel, restore a highlight and replace two green
+              dots with pink. Compare the original with the repaired sprite.
+            </p>
+            <div class="choices" id="repairModes">
+              <button data-state="0" data-ko="수정 전">Before</button
+              ><button data-state="1" data-ko="변경 위치">Changes</button
+              ><button data-state="2" data-ko="수정 후">After</button>
+            </div>
+            <div class="links">
+              <a
+                href="https://github.com/HYEXE/aseprite-studio-mcp/tree/main/examples/repair"
+                data-ko="원본과 수정본 ↗"
+                >Both source files ↗</a
+              >
+            </div>
+          </div>
+          <div class="potionPair">
+            <figure>
+              <div class="bottle">
+                <img
+                  src="before.png"
+                  width="384"
+                  height="384"
+                  alt="Original potion"
+                />
+              </div>
+              <figcaption data-ko="원본">Original</figcaption>
+            </figure>
+            <span aria-hidden="true">→</span>
+            <figure>
+              <div class="bottle" id="diff">
+                <img
+                  id="result"
+                  src="after.png"
+                  width="384"
+                  height="384"
+                  alt="Elixir"
+                />
+              </div>
+              <figcaption id="repairLabel"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="beacon">
+        <div class="wrap split">
+          <div class="copy">
+            <p class="kicker" data-ko="04 / 색상 팔레트">04 / Color palette</p>
+            <h2 data-ko="해 질 무렵의 등대">Last light</h2>
+            <p
+              data-ko="80×56 픽셀로 그린 등대입니다. 포인터를 움직여 색을 살펴보고 그림을 눌러 원하는 색을 고정하세요."
+            >
+              Explore an 80 × 56 pixel sunset. Hover to sample the sky, beacon
+              or sea. Click or tap to keep a color.
+            </p>
+            <div id="swatches"></div>
+            <button id="hex">
+              <i></i><span>#FFDE9F</span> <span data-ko="복사">Copy</span>
+            </button>
+            <a
+              class="source"
+              href="https://github.com/HYEXE/aseprite-studio-mcp/blob/main/examples/lighthouse.mjs"
+              data-ko="등대 제작 코드 ↗"
+              >View source ↗</a
+            >
+          </div>
+          <img
+            src="lighthouse.png"
+            width="720"
+            height="504"
+            alt="Lighthouse"
+            id="sunset"
+          />
+        </div>
+      </section>
+      <section id="install" class="wrap pad split">
         <div>
-          <h2 data-ko="빠른 시작">Quick start</h2>
+          <p class="kicker">05 / SETUP</p>
+          <h2 data-ko="에이전트 연결하기">Connect your agent</h2>
           <ol>
             <li>
-              <span data-ko="Node.js 22.16 이상과 Aseprite를 설치하세요."
-                >Install Node.js 22.16+ and Aseprite.</span
+              <span
+                data-ko="Node.js 22.16 이상과 Lua 스크립트를 지원하는 Aseprite를 설치하세요."
+                >Install Node.js 22.16+ and Aseprite with Lua scripting.</span
               >
             </li>
             <li>
@@ -211,6 +401,7 @@
         >
       </div>
       <div class="links">
+        <a href="https://github.com/HYEXE/aseprite-studio-mcp">GitHub ↗</a>
         <a href="./gallery.html" data-ko="갤러리 ↗">Gallery ↗</a>
         <a href="https://www.npmjs.com/package/aseprite-studio-mcp">npm ↗</a>
         <a

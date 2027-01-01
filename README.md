@@ -97,6 +97,8 @@ The repair removes one stray pixel, restores an opaque highlight and replaces tw
 
 ### Animate Pip
 
+[Scrub Pip’s animation frames](https://hyexe.github.io/aseprite-studio-mcp/?lang=en#pip) or [explore the village layers](https://hyexe.github.io/aseprite-studio-mcp/?lang=en#village) in your browser.
+
 | Idle · 6 frames | Walk · 8 frames |
 | :---: | :---: |
 | ![Pip waiting](examples/Idle.gif) | ![Pip walking](examples/Walk.gif) |

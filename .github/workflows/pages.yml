@@ -4,8 +4,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
-      - 'examples/village/**'
-      - 'examples/Orchard.png'
+      - 'examples/**'
       - 'docs/gallery.html'
       - '.github/workflows/pages.yml'
       - 'scripts/site.mjs'
@@ -23,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: node scripts/site.mjs
+      - run: node --check site/studio.js && node scripts/site.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _site
